@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#356f60" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="قائمة اتصال بالملاك من ملف Excel، مع سجل عملاء، شغالة بدون إنترنت." />
+<title>الملاك — قائمة الاتصال</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="icon" href="icon-192.png" />
+<style>
+:root{--ink:#251f21;--ink-2:#6b6266;--hair:#e4dcd6;--raised:#f7f3f0;--page:#fff;--accent:#356f60;--accent-soft:#eef5f2;--warn:#b4552d;--warn-soft:#fdf1ea;--warn-ink:#8a3f1f}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f4efec}
+body{color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 12px 40px}
+.card{background:var(--page);border-radius:16px;padding:22px 20px 28px;box-shadow:0 1px 2px rgba(37,31,33,.06)}
+@media(min-width:768px){.wrap{padding:28px 20px 60px}.card{padding:34px 34px 38px;border-radius:20px}}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px;letter-spacing:-.2px}
+@media(min-width:768px){h1{font-size:32px}}
+.fact{font-size:13px;color:var(--ink-2);margin:0 0 12px}
+.intro{margin:0;line-height:1.75;color:#403a3d}
+.group{border-top:1px solid var(--hair);margin-top:22px;padding-top:18px}
+.group>h2{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--ink-2);margin:0 0 10px;text-transform:none}
+.cap{font-size:12.5px;color:var(--ink-2);margin:6px 0}
+p{margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;min-height:44px;padding:9px 16px;border-radius:9px;border:1px solid #d9d2cc;background:#fff;color:var(--ink);cursor:pointer}
+.btn:hover{background:#faf7f4}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn-primary:hover{background:#2c5f52}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.btn-sm{min-height:36px;padding:6px 11px;font-size:13.5px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.link{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+input[type=text],input[type=number],select,textarea{font:inherit;min-height:44px;padding:9px 11px;border:1px solid var(--hair);border-radius:8px;background:#fff;color:var(--ink);max-width:100%;min-width:0}
+label.fld{display:grid;gap:6px;font-size:14px;font-weight:600}
+.field{display:grid;gap:6px;margin-block:10px}
+.field>span{font-size:14px;font-weight:600}
+.systems{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}
+.sys{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--hair);border-radius:12px;background:#fff;padding-inline-start:4px}
+.sys-on{border-color:var(--accent);background:var(--accent-soft)}
+.sys-btn{display:grid;gap:1px;text-align:start;font:inherit;border:0;background:transparent;padding:9px 12px;cursor:pointer;color:var(--ink);max-width:240px}
+.sys-btn bdi{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.sys-btn small{font-size:11.5px;color:var(--ink-2)}
+.x{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:19px;line-height:1;cursor:pointer}
+.x:hover{background:rgba(53,111,96,.14)}
+.filters{display:grid;gap:12px;margin-block:14px}
+@media(min-width:701px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.filter{display:grid;gap:8px;padding:12px;border:1px solid var(--hair);border-radius:10px;background:#fff}
+.filter-head{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:baseline}
+.filter-label{font-size:14px;font-weight:600}
+.filter-scope{font-size:12px;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:30px}
+.chip{display:inline-flex;align-items:center;gap:2px;padding-inline-start:12px;border:1px solid var(--accent);border-radius:999px;background:var(--accent-soft);font-size:13px;font-weight:600}
+.chip-unknown{border-color:var(--warn);background:var(--warn-soft);color:var(--warn-ink)}
+.picks{display:flex;flex-wrap:wrap;gap:6px}
+.filter-add{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter-add input{flex:1 1 150px}
+.muted{color:var(--ink-2);font-size:12px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:12px}
+.tools label{display:flex;align-items:center;gap:6px;font-size:14px}
+.scroll{width:100%;overflow-x:auto;border-block:1px solid var(--hair);margin-block:14px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;min-width:1330px;text-align:start}
+table.t th{background:var(--raised);font-weight:600;white-space:nowrap}
+table.t th,table.t td{padding:9px 12px;border-bottom:1px solid var(--hair);vertical-align:middle;text-align:start}
+table.t tr:nth-child(even){background:#faf9f8}
+.t .owner{min-width:230px;max-width:290px}
+.t .sec{min-width:120px;max-width:300px}
+.phone{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.invalid{display:grid;gap:2px;white-space:nowrap;color:var(--ink-2)}
+.invalid small{font-size:12px}
+.compact{display:none}
+table.ct{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;text-align:center}
+table.ct th,table.ct td{border-bottom:1px solid var(--hair);padding:7px 2px;overflow-wrap:anywhere;vertical-align:top}
+table.ct th{background:var(--raised);font-weight:600;font-size:11px;padding-block:12px;white-space:nowrap}
+table.ct tr:nth-child(even){background:#faf9f8}
+.ct .phone{display:flex;justify-content:center;min-height:44px;font-size:13px}
+.ct .invalid{white-space:normal;overflow-wrap:anywhere;font-size:12px}
+.detail{display:block;width:100%;min-height:44px;padding:6px 0;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:11px;text-decoration:underline;cursor:pointer}
+.last td{box-shadow:inset 3px 0 0 var(--accent);background:var(--accent-soft)!important}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-block:14px}
+.pager span{font-size:13px}
+@media(max-width:700px){.pager span{width:100%;text-align:center;order:-1}}
+.comfort table.t{min-width:0;display:block}
+.comfort table.t thead{display:none}
+.comfort table.t tbody{display:block}
+.comfort table.t tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:12px;border-bottom:1px solid var(--hair)}
+.comfort table.t td{display:block;border:0;min-width:0;max-width:none;padding:5px 4px;overflow-wrap:anywhere}
+.comfort table.t td:before{content:attr(data-label);display:block;font-size:11px;color:var(--ink-2);margin-bottom:2px}
+.comfort table.t .owner{grid-column:1/-1;font-weight:600;font-size:15px}
+.comfort table.t .num{grid-column:1/-1}
+.comfort table.t .num:before{display:inline-block;min-width:55px;margin-inline-end:8px}
+.comfort table.t .follow{grid-column:1/-1}
+.comfort table.t .follow:before{display:none}
+.comfort table.t .sec{grid-column:1/-1;font-size:12px}
+.comfort table.t .sec:before{display:inline;margin-inline-end:8px}
+.callout{border:1px solid var(--hair);border-radius:10px;padding:12px 14px;background:var(--raised);font-size:13.5px}
+.callout b{display:block;margin-bottom:4px}
+.callout.warn{border-color:#efd3c3;background:var(--warn-soft);color:var(--warn-ink)}
+dialog{border:1px solid var(--hair);border-radius:14px;padding:22px;max-width:560px;width:calc(100% - 28px);max-height:86vh;overflow:auto;color:var(--ink);font:inherit}
+dialog::backdrop{background:rgba(37,31,33,.36)}
+dialog h3{margin:0 0 8px;font-size:20px}
+dialog label{display:grid;gap:6px;margin-block:12px;font-size:14px;font-weight:600}
+dialog textarea{height:88px;resize:vertical}
+.status{font-size:13px;color:var(--ink-2);margin:6px 0}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent);font-size:12.5px;font-weight:600}
+.tag-rent{background:#fdf1ea;border-color:var(--warn);color:var(--warn-ink)}
+.import{border:1px solid var(--hair);border-radius:12px;padding:14px;margin-block:12px;background:#fff}
+.import-map{display:grid;gap:10px;margin-block:12px}
+@media(min-width:701px){.import-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.import-map label{display:grid;gap:5px;font-size:13.5px;font-weight:600}
+.preview{display:grid;gap:4px;font-size:12px;color:var(--ink-2);overflow-x:auto;border-block:1px solid var(--hair);padding-block:8px;margin-block:10px}
+.preview div{display:flex;gap:14px;white-space:nowrap}
+ol.steps{padding-inline-start:20px;line-height:1.9}
+.hero-empty{display:grid;gap:10px;justify-items:start;padding:14px;border:1px dashed var(--hair);border-radius:12px;background:var(--raised)}
+@media(max-width:700px){.compact{display:block;margin-block:14px}.compact.hide{display:none}.scroll.wide{display:none}.scroll.comfort{overflow-x:visible}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="card">
+<header>
+<h1 id="title">قائمة الملاك، جاهزة للمكالمات</h1>
+<p class="fact" id="fact"></p>
+<p class="intro" id="intro"></p>
+</header>
+<div id="app"></div>
+</main>
+</div>
+<script>
+'use strict';
+// ---------- helpers ----------
+const $ = (s, r) => (r || document).querySelector(s);
+function h(tag, props, kids) {
+  const n = document.createElement(tag);
+  if (props) for (const k in props) {
+    const v = props[k];
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k === 'html') n.innerHTML = v;
+    else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  if (kids) (Array.isArray(kids) ? kids : [kids]).forEach((c) => {
+    if (c === null || c === undefined || c === false) return;
+    n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  });
+  return n;
+}
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const toLatin = (s) => String(s == null ? '' : s).replace(/[٠-٩]/g, (c) => String(AR.indexOf(c)));
+const norm = (s) => toLatin(s).toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/[\s+().-]/g, '');
+const normTel = (d) => String(d).replace(/[^\d+]/g, '');
+const vkey = (s) => { const t = toLatin(s).replace(/[\s،,؛;]/g, ''); return /^\d+$/.test(t) ? String(Number(t)) : t.toUpperCase(); };
+const vcmp = (a, b) => { const an = /^\d+$/.test(a), bn = /^\d+$/.test(b); if (an && bn) return Number(a) - Number(b); if (an !== bn) return an ? -1 : 1; return a < b ? -1 : a > b ? 1 : 0; };
+function uniq(vals) { const m = new Map(); for (const v of vals) { if (!v) continue; const k = vkey(v); const cur = m.get(k); if (cur === undefined || v.length < cur.length) m.set(k, v); } return Array.from(m.values()).sort((a, b) => vcmp(vkey(a), vkey(b))); }
+const fmt = (n) => Number(n).toLocaleString('en-US');
+
+// ---------- storage ----------
+const DB_NAME = 'dialer', DB_VER = 1;
+let dbp = null;
+function db() {
+  if (dbp) return dbp;
+  dbp = new Promise((res, rej) => {
+    const r = indexedDB.open(DB_NAME, DB_VER);
+    r.onupgradeneeded = () => {
+      const d = r.result;
+      if (!d.objectStoreNames.contains('library')) d.createObjectStore('library', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('data')) d.createObjectStore('data', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv', { keyPath: 'k' });
+    };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return dbp;
+}
+async function store(name, mode, fn) {
+  const d = await db();
+  return new Promise((res, rej) => {
+    const tx = d.transaction(name, mode);
+    const s = tx.objectStore(name);
+    let out;
+    const req = fn(s);
+    if (req) req.onsuccess = () => { out = req.result; };
+    tx.oncomplete = () => res(out);
+    tx.onerror = () => rej(tx.error);
+    tx.onabort = () => rej(tx.error);
+  });
+}
+const idbAll = (n) => store(n, 'readonly', (s) => s.getAll());
+const idbGet = (n, k) => store(n, 'readonly', (s) => s.get(k));
+const idbPut = (n, v) => store(n, 'readwrite', (s) => s.put(v));
+const idbDel = (n, k) => store(n, 'readwrite', (s) => s.delete(k));
+
+// ---------- state ----------
+const S = {
+  library: [], rows: [], sys: null, keys: null, index: null,
+  filters: {}, positions: {}, logs: {}, clients: [],
+  ui: { page: 0, size: 50, mobile: false, q: '', draft: null, importStage: null, busy: '', error: '', notice: '' },
+};
+let saveTimer = null, pending = null;
+function saveState() {
+  pending = { filters: S.filters, positions: S.positions, logs: S.logs, clients: S.clients, active: S.sys ? S.sys.id : null };
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushState, 250);
+}
+function flushState() {
+  if (!pending) return;
+  const v = pending;
+  pending = null;
+  try { idbPut('kv', { k: 'state', v: v }).catch(() => {}); } catch (e) { /* storage blocked */ }
+}
+window.addEventListener('pagehide', flushState);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushState(); });
+const filtersOf = (id) => S.filters[id] || { q: '', g: [], b: [], a: [], s: [] };
+const setFilters = (f) => { S.filters[S.sys.id] = f; saveState(); };
+const posOf = (id) => S.positions[id] || { g: '', b: '', a: '' };
+const logsOf = (id) => S.logs[id] || {};
+
+// ---------- phones ----------
+function phoneToTel(raw) {
+  let d = normTel(toLatin(String(raw || '').trim()));
+  if (!d) return '';
+  if (d.startsWith('00')) d = '+' + d.slice(2);
+  if (d.startsWith('+')) return d.length >= 8 ? d : '';
+  if (d.length === 11 && d.startsWith('01')) return '+20' + d.slice(1);
+  if (d.length === 10 && d.startsWith('1')) return '+20' + d;
+  if (d.length >= 8 && d.length <= 15) return d;
+  return '';
+}
+function splitPhones(cell) {
+  if (!cell) return [];
+  const found = String(cell).match(/(?:\+|00)?\d[\d\s()\-]{5,}\d/g) || [];
+  const out = [];
+  for (const raw of found) { const t = phoneToTel(raw); if (t && out.indexOf(t) < 0) out.push(t); if (out.length === 2) break; }
+  if (!out.length) { const t = phoneToTel(cell); if (t) out.push(t); }
+  return out;
+}
+
+// ---------- xlsx / csv ----------
+const decoder = (bytes, enc, fatal) => new TextDecoder(enc, fatal ? { fatal: true } : undefined).decode(bytes);
+async function inflateRaw(data) {
+  const st = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(st).arrayBuffer());
+}
+async function unzip(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let eocd = -1; const stop = Math.max(0, u8.length - 66000);
+  for (let i = u8.length - 22; i >= stop; i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
+  if (eocd < 0) throw new Error('الملف مش ملف Excel صالح.');
+  const count = dv.getUint16(eocd + 10, true);
+  let off = dv.getUint32(eocd + 16, true);
+  const out = new Map();
+  for (let i = 0; i < count; i++) {
+    if (off + 46 > u8.length || dv.getUint32(off, true) !== 0x02014b50) break;
+    const method = dv.getUint16(off + 10, true);
+    const csize = dv.getUint32(off + 20, true);
+    const nameLen = dv.getUint16(off + 28, true), extraLen = dv.getUint16(off + 30, true), commLen = dv.getUint16(off + 32, true);
+    const localOff = dv.getUint32(off + 42, true);
+    const name = decoder(u8.subarray(off + 46, off + 46 + nameLen), 'utf-8');
+    off += 46 + nameLen + extraLen + commLen;
+    if (csize === 0xffffffff || localOff === 0xffffffff || localOff + 30 > u8.length) continue;
+    const lname = dv.getUint16(localOff + 26, true), lextra = dv.getUint16(localOff + 28, true);
+    const start = localOff + 30 + lname + lextra;
+    const raw = u8.subarray(start, Math.min(start + csize, u8.length));
+    if (method === 0) out.set(name, raw);
+    else if (method === 8) out.set(name, await inflateRaw(raw));
+  }
+  return out;
+}
+function xmlDoc(bytes) {
+  const doc = new DOMParser().parseFromString(decoder(bytes, 'utf-8'), 'application/xml');
+  if (doc.getElementsByTagName('parsererror').length) throw new Error('محتوى الملف غير مقروء.');
+  return doc;
+}
+function colIndex(ref) { let n = 0; for (const ch of ref) { const c = ch.charCodeAt(0); if (c >= 65 && c <= 90) n = n * 26 + (c - 64); else if (c >= 97 && c <= 122) n = n * 26 + (c - 96); else break; } return n - 1; }
+function textOf(el) { const parts = el.getElementsByTagName('t'); let s = ''; for (let i = 0; i < parts.length; i++) s += parts[i].textContent || ''; return s; }
+function numText(raw) { if (!raw) return ''; if (!/^-?\d+(\.\d+)?([eE][-+]?\d+)?$/.test(raw)) return raw; const n = Number(raw); if (!isFinite(n)) return raw; if (Number.isInteger(n) && Math.abs(n) < 1e15) return String(n); return raw; }
+async function readXlsx(buf) {
+  const files = await unzip(buf);
+  const shared = [];
+  if (files.has('xl/sharedStrings.xml')) { const d = xmlDoc(files.get('xl/sharedStrings.xml')); const it = d.getElementsByTagName('si'); for (let i = 0; i < it.length; i++) shared.push(textOf(it[i])); }
+  let path = 'xl/worksheets/sheet1.xml', name = 'Sheet1';
+  if (files.has('xl/workbook.xml')) { const d = xmlDoc(files.get('xl/workbook.xml')); const sh = d.getElementsByTagName('sheet'); if (sh.length) name = sh[0].getAttribute('name') || name; }
+  if (!files.has(path)) { const c = Array.from(files.keys()).filter((k) => /^xl\/worksheets\/.*\.xml$/.test(k)).sort(); if (!c.length) throw new Error('مفيش ورقة بيانات جوه الملف.'); path = c[0]; }
+  const doc = xmlDoc(files.get(path));
+  const rows = [], rowEls = doc.getElementsByTagName('row');
+  for (let i = 0; i < rowEls.length; i++) {
+    const cells = rowEls[i].getElementsByTagName('c');
+    const out = []; let next = 0;
+    for (let j = 0; j < cells.length; j++) {
+      const c = cells[j], ref = c.getAttribute('r');
+      const at = ref ? colIndex(ref) : next; next = at + 1;
+      const t = c.getAttribute('t') || '';
+      let value = '';
+      if (t === 's') { const v = c.getElementsByTagName('v')[0]; const idx = v ? Number(v.textContent) : -1; value = idx >= 0 && idx < shared.length ? shared[idx] : ''; }
+      else if (t === 'inlineStr') { const is = c.getElementsByTagName('is')[0]; value = is ? textOf(is) : ''; }
+      else if (t === 'b') { const v = c.getElementsByTagName('v')[0]; value = v && v.textContent === '1' ? 'TRUE' : 'FALSE'; }
+      else if (t === 'e') value = '';
+      else { const v = c.getElementsByTagName('v')[0]; value = v ? numText(v.textContent || '') : ''; }
+      out[at] = value;
+    }
+    rows.push(out.length ? out.map((v) => (v == null ? '' : v)) : []);
+  }
+  let w = 0; for (const r of rows) w = Math.max(w, r.length);
+  return { name: name, rows: rows.map((r) => { const c = r.slice(); while (c.length < w) c.push(''); return c; }).filter((r) => r.some((v) => String(v).trim() !== '')) };
+}
+function decodeText(bytes) {
+  try { return decoder(bytes, 'utf-8', true).replace(/^\uFEFF/, ''); }
+  catch (e) { try { return decoder(bytes, 'windows-1256').replace(/^\uFEFF/, ''); } catch (e2) { return decoder(bytes, 'utf-8'); } }
+}
+function parseDelimited(text) {
+  const first = (text.slice(0, 4000).split(/\r?\n/)[0] || '');
+  const counts = [['\t', 0], [',', 0], [';', 0]];
+  for (const ch of first) { const hit = counts.filter((c) => c[0] === ch)[0]; if (hit) hit[1]++; }
+  counts.sort((a, b) => b[1] - a[1]);
+  const sep = counts[0][1] > 0 ? counts[0][0] : ',';
+  const rows = []; let row = [], field = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) { if (ch === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else quoted = false; } else field += ch; continue; }
+    if (ch === '"') { quoted = true; continue; }
+    if (ch === sep) { row.push(field); field = ''; continue; }
+    if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; continue; }
+    if (ch === '\r') continue;
+    field += ch;
+  }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  let w = 0; for (const r of rows) w = Math.max(w, r.length);
+  return rows.map((r) => { const c = r.slice(); while (c.length < w) c.push(''); return c; }).filter((r) => r.some((v) => String(v).trim() !== ''));
+}
+async function readSheet(file) {
+  const buf = await file.arrayBuffer(), lower = file.name.toLowerCase();
+  if (/\.xlsx$/.test(lower) || /\.xlsm$/.test(lower)) return readXlsx(buf);
+  if (/\.xls$/.test(lower)) throw new Error('صيغة .xls القديمة مش مدعومة. احفظه .xlsx من Excel.');
+  if (/\.(csv|txt|tsv)$/.test(lower)) return { name: file.name.replace(/\.[^.]+$/, ''), rows: parseDelimited(decodeText(new Uint8Array(buf))) };
+  throw new Error('اختار ملف .xlsx أو .csv.');
+}
+
+// ---------- columns ----------
+const FIELDS = ['group', 'building', 'apt', 'owner', 'phone1', 'phone2', 'sector', 'notes'];
+const FLABEL = { group: 'المجموعة', building: 'العمارة', apt: 'الشقة', owner: 'اسم المالك', phone1: 'رقم الموبايل', phone2: 'رقم تاني (اختياري)', sector: 'القطاع (اختياري)', notes: 'ملاحظات (اختياري)' };
+const SYN = {
+  group: ['مجموعه', 'المجموعه', 'جروب', 'group', 'مجموعة'],
+  building: ['عماره', 'العماره', 'مبني', 'المبني', 'building', 'bldg', 'عمارة'],
+  apt: ['شقه', 'الشقه', 'وحده', 'الوحده', 'apartment', 'apt', 'unit', 'شقة'],
+  owner: ['مالك', 'المالك', 'اسم', 'الاسم', 'owner', 'name', 'اسم المالك'],
+  phone1: ['موبايل', 'الموبايل', 'phone', 'mobile', 'تليفون', 'الهاتف', 'رقم', 'tel', 'number'],
+  phone2: ['موبايل2', 'phone2', 'mobile2', 'تليفون2', 'رقم2', 'tel2'],
+  sector: ['قطاع', 'القطاع', 'sector', 'منطقه', 'المنطقه'],
+  notes: ['ملاحظات', 'الملاحظات', 'notes', 'ملاحظه', 'comment'],
+};
+function detectColumns(header) {
+  const map = { group: -1, building: -1, apt: -1, owner: -1, phone1: -1, phone2: -1, sector: -1, notes: -1 };
+  const used = new Set();
+  const cells = (header || []).map((x) => norm(x));
+  FIELDS.forEach((f) => {
+    if (f === 'phone2') return;
+    const want = SYN[f].map(norm);
+    for (let i = 0; i < cells.length; i++) {
+      if (used.has(i) || !cells[i]) continue;
+      if (want.some((w) => cells[i] === w || cells[i].indexOf(w) >= 0)) { map[f] = i; used.add(i); break; }
+    }
+  });
+  if (map.phone1 >= 0) {
+    for (let i = 0; i < cells.length; i++) {
+      if (used.has(i) || !cells[i]) continue;
+      if (/phone|mobile|موبايل|تليفون|رقم|هاتف|tel/.test(cells[i])) { map.phone2 = i; used.add(i); break; }
+    }
+  }
+  return map;
+}
+function looksLikeHeader(row) {
+  if (!row || !row.join('').trim()) return false;
+  let hits = 0;
+  FIELDS.forEach((f) => {
+    if (row.some((c) => { const v = norm(c); return v && SYN[f].some((w) => v === norm(w) || v.indexOf(norm(w)) >= 0); })) hits++;
+  });
+  return hits >= 2;
+}
+function buildRows(sheet, map, hasHeader, prefix) {
+  const out = [];
+  const cell = (r, f) => (map[f] >= 0 ? String(r[map[f]] == null ? '' : r[map[f]]).trim() : '');
+  for (let i = hasHeader ? 1 : 0; i < sheet.length; i++) {
+    const r = sheet[i]; if (!r) continue;
+    const g = cell(r, 'group'), b = cell(r, 'building'), a = cell(r, 'apt'), o = cell(r, 'owner');
+    if (!g && !b && !a && !o) continue;
+    const p1 = splitPhones(cell(r, 'phone1')), p2 = splitPhones(cell(r, 'phone2'));
+    const bits = (p1.length ? 1 : 0) | (p2.length ? 2 : 0);
+    out.push([prefix + '-' + i, g, b, a, o, p1[0] || cell(r, 'phone1'), p2[0] || cell(r, 'phone2'), String(bits), cell(r, 'sector'), cell(r, 'notes')]);
+  }
+  return out;
+}
+
+// ---------- open a system ----------
+function computeKeys(rows) {
+  const k = { g: new Set(), b: new Set(), a: new Set(), s: new Set() };
+  for (const r of rows) { k.g.add(vkey(r[1])); k.b.add(vkey(r[2])); k.a.add(vkey(r[3])); k.s.add(vkey(r[8])); }
+  return k;
+}
+function buildIndex(rows) {
+  return rows.map((r) => norm(r[1] + ' ' + r[2] + ' ' + r[3] + ' ' + r[4] + ' ' + r[5] + ' ' + r[6] + ' ' + r[1] + r[2] + r[3] + ' ' + r[8] + ' ' + r[9]));
+}
+async function openSystem(id) {
+  const rec = await idbGet('data', id);
+  if (!rec) { S.notice = 'الملف ده مش موجود في المكتبة.'; render(); return; }
+  S.sys = { id: id, name: rec.name, count: rec.rows.length, sheet: rec.sheet };
+  S.rows = rec.rows;
+  S.keys = computeKeys(rec.rows);
+  S.index = null;
+  S.ui.page = 0;
+  S.ui.q = filtersOf(id).q;
+  saveState();
+  render();
+  setTimeout(() => { S.index = buildIndex(S.rows); render(); }, 30);
+}
+function closeSystem() { S.sys = null; S.rows = []; S.keys = null; S.index = null; render(); }
+
+// ---------- render: shell ----------
+function renderHeader() {
+  const fact = S.sys ? fmt(S.rows.length) + ' سجل · ' + S.sys.name : S.library.length ? S.library.length + ' ملف في المكتبة' : 'لسه مفيش ملفات';
+  $('#fact').textContent = fact;
+  $('#intro').textContent = S.sys
+    ? 'الجدول بالترتيب: مجموعة، عمارة، شقة. دوس على الرقم عشان يفتح الاتصال في موبايلك، وبعدها سجّل النتيجة. وتحت في قسم العملاء تسجل كل عميل وورّيته وحدة.'
+    : 'أضف ملف Excel من موبايلك، وهو بيتقري ويتحفظ جوه التطبيق على جهازك، ومش بيترفع لأي مكان. بعد كده تفتحه من المكتبة في أي وقت، حتى من غير إنترنت.';
+}
+function render() {
+  renderHeader();
+  const app = $('#app');
+  app.textContent = '';
+  app.appendChild(librarySection());
+  if (S.sys) app.appendChild(dialerSection());
+  app.appendChild(clientsSection());
+  app.appendChild(installSection());
+  app.appendChild(aboutSection());
+}
+
+// ---------- library ----------
+function librarySection() {
+  const sec = h('section', { class: 'group' }, [h('h2', { text: 'مكتبة الملفات' })]);
+  sec.appendChild(h('p', { class: 'cap', text: 'كل ملف بتضيفه بيفضل محفوظ هنا وتقدر تفتحه في أي وقت. الملفات بتتخزن على جهازك بس.' }));
+  if (S.library.length) {
+    const wrap = h('div', { class: 'systems' });
+    S.library.forEach((f) => {
+      const on = S.sys && S.sys.id === f.id;
+      const chip = h('span', { class: 'sys' + (on ? ' sys-on' : '') }, [
+        h('button', { class: 'sys-btn', type: 'button', onclick: () => openSystem(f.id) }, [
+          h('bdi', { text: f.name }),
+          h('small', { text: fmt(f.count) + ' سجل' }),
+        ]),
+      ]);
+      chip.appendChild(h('button', { class: 'x', type: 'button', 'aria-label': 'شيل ' + f.name, onclick: () => removeFile(f.id) }, '×'));
+      wrap.appendChild(chip);
+    });
+    sec.appendChild(wrap);
+  } else {
+    sec.appendChild(h('div', { class: 'hero-empty' }, [
+      h('b', { text: 'ابدأ بإضافة ملف Excel' }),
+      h('span', { class: 'cap', text: 'مثال: ملف فيه أعمدة المجموعة والعمارة والشقة واسم المالك وأرقام الموبايل.' }),
+    ]));
+  }
+  const addRow = h('div', { class: 'tools' }, [
+    h('button', { class: 'btn btn-primary', type: 'button', onclick: pickFile }, 'أضف ملف Excel'),
+    h('span', { class: 'cap', text: 'بيتقري في المتصفح على جهازك، ومش بيترفع لأي مكان.' }),
+  ]);
+  sec.appendChild(addRow);
+  if (S.ui.busy) sec.appendChild(h('p', { class: 'status', text: S.ui.busy }));
+  if (S.ui.error) sec.appendChild(h('div', { class: 'callout warn' }, [h('b', { text: 'مشكلة في الملف' }), h('span', { text: S.ui.error })]));
+  if (S.ui.notice) sec.appendChild(h('p', { class: 'status', text: S.ui.notice }));
+  if (S.ui.importStage) sec.appendChild(importPanel());
+  return sec;
+}
+
+function pickFile() {
+  let input = $('#file-input');
+  if (!input) {
+    input = h('input', { id: 'file-input', type: 'file', accept: '.xlsx,.xlsm,.csv,.txt,.tsv', style: 'display:none' });
+    input.addEventListener('change', () => loadFile(input.files && input.files[0]));
+    document.body.appendChild(input);
+  }
+  input.value = '';
+  input.click();
+}
+
+async function loadFile(file) {
+  if (!file) return;
+  S.ui.error = ''; S.ui.notice = ''; S.ui.importStage = null; S.ui.busy = 'بقرا الملف...';
+  render();
+  try {
+    const sheet = await readSheet(file);
+    if (!sheet.rows.length) throw new Error('الملف مفيهوش صفوف بيانات.');
+    const hasHeader = looksLikeHeader(sheet.rows[0]);
+    S.ui.importStage = { fileName: file.name, sheet: sheet, map: detectColumns(hasHeader ? sheet.rows[0] : sheet.rows[0] || []), hasHeader: hasHeader };
+  } catch (e) {
+    S.ui.error = e && e.message ? e.message : 'مش قادر أقرا الملف.';
+  }
+  S.ui.busy = '';
+  render();
+}
+
+function importPanel() {
+  const st = S.ui.importStage;
+  const box = h('div', { class: 'import' });
+  box.appendChild(h('p', {}, [h('bdi', { text: st.fileName }), ' · ورقة ', h('bdi', { text: st.sheet.name }), ' · ' + fmt(st.sheet.rows.length) + ' صف']));
+  const headLabel = h('label', { class: 'fld' }, [h('span', {}, [h('input', { type: 'checkbox', checked: st.hasHeader, onchange: (e) => { st.hasHeader = e.target.checked; render(); } }), ' الصف الأول عناوين أعمدة'])]);
+  box.appendChild(headLabel);
+  const mapGrid = h('div', { class: 'import-map' });
+  const width = Math.max.apply(null, st.sheet.rows.slice(0, 20).map((r) => r.length).concat([1]));
+  FIELDS.forEach((f) => {
+    const sel = h('select', { onchange: (e) => { st.map[f] = Number(e.target.value); } });
+    sel.appendChild(h('option', { value: '-1' }, '— مش موجود —'));
+    for (let i = 0; i < width; i++) {
+      const label = (st.hasHeader && st.sheet.rows[0][i]) || 'عمود ' + (i + 1);
+      const o = h('option', { value: String(i) }, label);
+      if (st.map[f] === i) o.selected = true;
+      sel.appendChild(o);
+    }
+    mapGrid.appendChild(h('label', {}, [FLABEL[f], sel]));
+  });
+  box.appendChild(mapGrid);
+  const prev = h('div', { class: 'preview' });
+  st.sheet.rows.slice(st.hasHeader ? 1 : 0, st.hasHeader ? 4 : 3).forEach((r) => {
+    prev.appendChild(h('div', {}, r.slice(0, 8).map((c) => h('span', { text: c || '—' }))));
+  });
+  box.appendChild(prev);
+  box.appendChild(h('div', { class: 'tools' }, [
+    h('button', { class: 'btn btn-primary', type: 'button', onclick: confirmImport }, 'افتح الملف'),
+    h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { S.ui.importStage = null; render(); } }, 'إلغاء'),
+  ]));
+  return box;
+}
+
+async function confirmImport() {
+  const st = S.ui.importStage;
+  if (!st) return;
+  const rows = buildRows(st.sheet.rows, st.map, st.hasHeader, 'r');
+  if (!rows.length) { S.ui.error = 'مفيش صفوف فيها بيانات بالأعمدة دي. ظبط الأعمدة وجرب تاني.'; render(); return; }
+  S.ui.busy = 'بحفظ الملف على جهازك...';
+  render();
+  try {
+    const id = 'f' + Date.now().toString(36);
+    const name = st.fileName.replace(/\.[^.]+$/, '');
+    await idbPut('data', { id: id, name: name, sheet: st.sheet.name, rows: rows });
+    const entry = { id: id, name: name, count: rows.length, addedAt: Date.now() };
+    S.library.push(entry);
+    S.library.sort((a, b) => b.addedAt - a.addedAt);
+    await idbPut('library', entry);
+    S.ui.importStage = null; S.ui.busy = ''; S.ui.error = '';
+    await openSystem(id);
+  } catch (e) {
+    S.ui.busy = '';
+    S.ui.error = 'مش قادر أحفظ الملف على الجهاز. المساحة ممكن تكون مليانة.';
+    render();
+  }
+}
+
+async function removeFile(id) {
+  S.library = S.library.filter((f) => f.id !== id);
+  await idbDel('library', id);
+  await idbDel('data', id);
+  delete S.filters[id]; delete S.positions[id]; delete S.logs[id];
+  if (S.sys && S.sys.id === id) { S.sys = null; S.rows = []; S.keys = null; S.index = null; }
+  saveState();
+  render();
+}
+
+// ---------- dialer ----------
+const D = {};
+const DIM_LABEL = { g: 'المجموعة', b: 'العمارة', a: 'الشقة', s: 'القطاع' };
+const DIM_ALL = { g: 'كل المجموعات', b: 'كل العمارات', a: 'كل الشقق', s: 'كل القطاعات' };
+const DIM_UNIT = { g: 'مجموعة', b: 'عمارة', a: 'شقة', s: 'قطاع' };
+const DIM_POS = { g: 1, b: 2, a: 3, s: 8 };
+const DIM_CAP = { g: 12, b: 12, a: 12, s: 17 };
+S.ui.pickText = {}; S.ui.more = {}; S.ui.opts = {};
+
+function currentFilters() { return filtersOf(S.sys.id); }
+function optsFor(dim) { return S.ui.opts[dim] || []; }
+function computeOptions() {
+  const f = currentFilters();
+  const gs = new Set(f.g.map(vkey)), bs = new Set(f.b.map(vkey));
+  const rows = S.rows;
+  const g = [], b = [], a = [], s = [];
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    if (!gs.size || gs.has(vkey(r[1]))) { g.push(r[1]); b.push(r[2]); a.push(r[3]); s.push(r[8]); }
+    if (!gs.size || gs.has(vkey(r[1]))) { /* building pool uses g only */ }
+  }
+  S.ui.opts = { g: uniq(g), b: uniq(b), a: uniq(a), s: uniq(s) };
+  void bs;
+}
+
+function matches(row, idx) {
+  const f = currentFilters();
+  if (f.g.length && !f.g.some((v) => vkey(v) === vkey(row[1]))) return false;
+  if (f.b.length && !f.b.some((v) => vkey(v) === vkey(row[2]))) return false;
+  if (f.a.length && !f.a.some((v) => vkey(v) === vkey(row[3]))) return false;
+  if (f.s.length && !f.s.some((v) => vkey(v) === vkey(row[8]))) return false;
+  const terms = (f.q || '').trim().split(/\s+/).map(norm).filter(Boolean);
+  if (!terms.length) return true;
+  if (!idx) return true;
+  return terms.every((t) => idx.includes(t));
+}
+
+function phoneNode(r, pos) {
+  const display = r[pos];
+  if (!display) return h('span', { class: 'muted' }, 'بدون رقم');
+  const valid = (Number(r[7]) & (pos === 5 ? 1 : 2)) !== 0;
+  if (!valid) return h('span', { class: 'invalid' }, [h('bdi', { text: display }), h('small', {}, 'محتاج مراجعة')]);
+  return h('a', { class: 'phone', href: 'tel:' + display, dir: 'ltr', title: display }, display);
+}
+
+function dialerSection() {
+  const sec = h('section', { class: 'group' });
+  sec.appendChild(h('h2', { text: 'الفلاتر والسجلات' }));
+  const qWrap = h('div', { class: 'field' }, [h('span', {}, 'ابحث بأي رقم أو اسم أو عنوان')]);
+  D.q = h('input', { type: 'text', value: currentFilters().q, placeholder: 'مثال: 12 أو اسم أو 000-01' });
+  D.q.addEventListener('input', () => {
+    const f = Object.assign({}, currentFilters(), { q: D.q.value });
+    setFilters(f);
+    S.ui.page = 0;
+    refreshTable();
+  });
+  qWrap.appendChild(D.q);
+  sec.appendChild(qWrap);
+  sec.appendChild(h('p', { class: 'cap', text: 'كل فلتر بياخد أكتر من قيمة: دوس على اللي عايزه، أو اكتبها وافصل بمسافة أو فاصلة، وشيل أي واحدة بـ ×. الفلاتر والمكان اللي وقفت عنده بيتحفظوا لوحدهم.' }));
+
+  D.filtersWrap = h('div', { class: 'filters' });
+  ['g', 'b', 'a', 's'].forEach((dim) => D.filtersWrap.appendChild(filterBlock(dim)));
+  sec.appendChild(D.filtersWrap);
+
+  D.tools = h('div', { class: 'tools' });
+  sec.appendChild(D.tools);
+  D.posCap = h('p', { class: 'cap' });
+  sec.appendChild(D.posCap);
+  D.countCap = h('p', { class: 'cap' });
+  sec.appendChild(D.countCap);
+  D.pagerTop = h('div', { class: 'pager' });
+  sec.appendChild(D.pagerTop);
+  D.compactWrap = h('div', { class: 'compact' });
+  sec.appendChild(D.compactWrap);
+  D.fullWrap = h('div', { class: 'scroll wide' });
+  sec.appendChild(D.fullWrap);
+  D.pagerBottom = h('div', { class: 'pager' });
+  sec.appendChild(D.pagerBottom);
+  D.jump = h('div', { class: 'tools' });
+  sec.appendChild(D.jump);
+
+  computeOptions();
+  refreshTools();
+  refreshTable();
+  return sec;
+}
+
+function filterBlock(dim) {
+  const f = currentFilters();
+  const block = h('div', { class: 'filter' });
+  const head = h('div', { class: 'filter-head' }, [h('span', { class: 'filter-label', text: DIM_LABEL[dim] }), h('span', { class: 'filter-scope' })]);
+  block.appendChild(head);
+  const chips = h('div', { class: 'chips' });
+  block.appendChild(chips);
+  const picks = h('div', { class: 'picks' });
+  block.appendChild(picks);
+  const input = h('input', { type: 'text', placeholder: 'دوّر في القيم أو اكتبها وأضفها', 'aria-label': 'اكتب قيمة ' + DIM_LABEL[dim] });
+  input.value = S.ui.pickText[dim] || '';
+  const add = () => {
+    const parts = toLatin(input.value).split(/[\s،,؛;]+/).map((s) => s.trim()).filter(Boolean);
+    parts.forEach((p) => {
+      const cur = currentFilters()[dim];
+      if (!cur.some((x) => vkey(x) === vkey(p))) cur.push(p);
+    });
+    input.value = ''; S.ui.pickText[dim] = ''; S.ui.more[dim] = 0;
+    setFilters(Object.assign({}, currentFilters()));
+    S.ui.page = 0;
+    computeOptions();
+    refreshPicks(dim);
+    refreshTable();
+  };
+  input.addEventListener('input', () => { S.ui.pickText[dim] = input.value; S.ui.more[dim] = 0; refreshPicks(dim); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+  const addBtn = h('button', { class: 'btn btn-sm', type: 'button', onclick: add }, 'أضف');
+  const clearBtn = h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: () => {
+    const f2 = Object.assign({}, currentFilters()); f2[dim] = [];
+    setFilters(f2); S.ui.page = 0; computeOptions(); refreshPicks(dim); refreshTable();
+  } }, 'شيل الكل');
+  block.appendChild(h('div', { class: 'filter-add' }, [input, addBtn, clearBtn]));
+  block._refresh = () => {
+    const cur = currentFilters()[dim] || [];
+    const sel = new Set(cur.map(vkey));
+    chips.textContent = '';
+    if (cur.length) {
+      cur.forEach((v) => {
+        const known = S.keys && S.keys[dim].has(vkey(v));
+        const chip = h('span', { class: 'chip' + (known ? '' : ' chip-unknown') }, [h('bdi', { text: v })]);
+        chip.appendChild(h('button', { class: 'x', type: 'button', 'aria-label': 'شيل ' + v, onclick: () => {
+          const f2 = Object.assign({}, currentFilters()); f2[dim] = (f2[dim] || []).filter((x) => vkey(x) !== vkey(v));
+          setFilters(f2); S.ui.page = 0; computeOptions(); refreshPicks(dim); refreshTable();
+        } }, '×'));
+        chips.appendChild(chip);
+      });
+    } else {
+      chips.appendChild(h('span', { class: 'muted', text: DIM_ALL[dim] }));
+    }
+    const text = (S.ui.pickText[dim] || '').toLowerCase();
+    const terms = toLatin(text).split(/[\s،,؛;]+/).map((s) => s.trim()).filter(Boolean);
+    const pool = terms.length ? optsFor(dim).filter((v) => terms.some((t) => v.toLowerCase().includes(t) || vkey(v).toLowerCase().includes(t))) : optsFor(dim);
+    const cap = DIM_CAP[dim], more = S.ui.more[dim] || 0;
+    const shown = pool.slice(0, cap + more);
+    picks.textContent = '';
+    shown.forEach((v) => {
+      const on = sel.has(vkey(v));
+      picks.appendChild(h('button', { class: 'btn btn-sm', type: 'button', 'aria-pressed': on ? 'true' : 'false', onclick: () => {
+        const f2 = Object.assign({}, currentFilters());
+        f2[dim] = on ? (f2[dim] || []).filter((x) => vkey(x) !== vkey(v)) : (f2[dim] || []).concat([v]);
+        setFilters(f2); S.ui.page = 0; computeOptions(); refreshPicks(dim); refreshTable();
+      } }, v));
+    });
+    const hidden = pool.length - shown.length;
+    if (hidden > 0) picks.appendChild(h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: () => { S.ui.more[dim] = more + cap; refreshPicks(dim); } }, 'عرض ' + Math.min(cap, hidden) + ' كمان'));
+    if (!optsFor(dim).length) picks.appendChild(h('span', { class: 'muted', text: 'مفيش قيم في النطاق الحالي' }));
+    else if (!pool.length) picks.appendChild(h('span', { class: 'muted', text: 'مفيش قيمة مطابقة. اضغط أضف لو عايز تضيف اللي كتبته.' }));
+    head.lastChild.textContent = cur.length
+      ? cur.length + ' مختارة'
+      : terms.length
+        ? fmt(pool.length) + ' من ' + fmt(optsFor(dim).length) + ' ' + DIM_UNIT[dim]
+        : fmt(optsFor(dim).length) + ' ' + DIM_UNIT[dim];
+    clearBtn.style.display = cur.length ? '' : 'none';
+  };
+  setTimeout(() => block._refresh && block._refresh(), 0);
+  return block;
+}
+
+function refreshPicks(dim) {
+  const blocks = D.filtersWrap ? D.filtersWrap.children : [];
+  const order = ['g', 'b', 'a', 's'];
+  const i = order.indexOf(dim);
+  if (i >= 0 && blocks[i] && blocks[i]._refresh) blocks[i]._refresh();
+}
+function refreshPicksAll() { ['g', 'b', 'a', 's'].forEach(refreshPicks); }
+
+function refreshTools() {
+  if (!D.tools) return;
+  D.tools.textContent = '';
+  const pos = posOf(S.sys.id);
+  const hasPos = pos.g || pos.b || pos.a;
+  if (hasPos) {
+    D.tools.appendChild(h('button', { class: 'btn btn-sm', type: 'button', onclick: goLast }, 'روح لآخر وحدة اشتغلت عليها'));
+    D.tools.appendChild(h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: () => { S.positions[S.sys.id] = { g: '', b: '', a: '' }; saveState(); refreshTools(); refreshTable(); } }, 'امسح المكان المحفوظ'));
+  }
+  D.tools.appendChild(h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: () => {
+    setFilters({ q: '', g: [], b: [], a: [], s: [] });
+    if (D.q) D.q.value = '';
+    S.ui.page = 0; computeOptions(); refreshPicksAll(); refreshTable();
+  } }, 'امسح الفلاتر'));
+  D.tools.appendChild(h('button', { class: 'btn btn-sm', type: 'button', onclick: () => { S.ui.mobile = !S.ui.mobile; refreshTable(); } }, S.ui.mobile ? 'عرض مختصر للموبايل' : 'عرض كل التفاصيل'));
+  const sel = h('select', { onchange: (e) => { S.ui.size = Number(e.target.value); S.ui.page = 0; refreshTable(); } });
+  [25, 50, 100, 200].forEach((n) => { const o = h('option', { value: String(n) }, String(n)); if (n === S.ui.size) o.selected = true; sel.appendChild(o); });
+  D.tools.appendChild(h('label', {}, ['صفوف الصفحة ', sel]));
+}
+
+function foundRows() {
+  const out = [];
+  const idx = S.index;
+  for (let i = 0; i < S.rows.length; i++) if (matches(S.rows[i], idx ? idx[i] : null)) out.push(S.rows[i]);
+  return out;
+}
+
+function pagerNode(current, pages) {
+  const node = h('div', { class: 'pager' });
+  const go = (p) => { S.ui.page = p; refreshTable(); };
+  node.appendChild(h('button', { class: 'btn btn-sm', type: 'button', disabled: current === 0, onclick: () => go(0) }, 'الأولى'));
+  node.appendChild(h('button', { class: 'btn btn-sm', type: 'button', disabled: current === 0, onclick: () => go(current - 1) }, 'السابقة'));
+  node.appendChild(h('span', {}, ['صفحة ', h('bdi', { text: String(current + 1) }), ' من ', h('bdi', { text: String(pages) })]));
+  node.appendChild(h('button', { class: 'btn btn-sm', type: 'button', disabled: current >= pages - 1, onclick: () => go(current + 1) }, 'التالية'));
+  node.appendChild(h('button', { class: 'btn btn-sm', type: 'button', disabled: current >= pages - 1, onclick: () => go(pages - 1) }, 'الأخيرة'));
+  return node;
+}
+
+function refreshTable() {
+  if (!D.fullWrap) return;
+  const found = foundRows();
+  const size = S.ui.size;
+  const pages = Math.max(1, Math.ceil(found.length / size));
+  const current = Math.min(S.ui.page, pages - 1);
+  S.ui.page = current;
+  const start = current * size;
+  const shown = found.slice(start, start + size);
+  const pos = posOf(S.sys.id);
+  const lastRec = (pos.g || pos.b || pos.a) ? S.rows.filter((r) => r[1] === pos.g && r[2] === pos.b && r[3] === pos.a)[0] : null;
+  const logs = logsOf(S.sys.id);
+
+  D.countCap.textContent = !S.index && (currentFilters().q || '').trim()
+    ? 'بجهز البحث...'
+    : found.length
+      ? 'ظاهر من ' + fmt(start + 1) + ' إلى ' + fmt(Math.min(start + size, found.length)) + ' من ' + fmt(found.length)
+      : 'مفيش نتائج بالشروط دي. جرب تمسح فلتر أو تكتب جزء من الاسم أو الرقم.';
+  D.posCap.textContent = lastRec ? 'آخر وحدة: مجموعة ' + lastRec[1] + '، عمارة ' + (lastRec[2] || 'غير موجود') + '، شقة ' + lastRec[3] : '';
+
+  D.pagerTop.textContent = ''; D.pagerTop.appendChild(pagerNode(current, pages));
+  D.pagerBottom.textContent = ''; D.pagerBottom.appendChild(pagerNode(current, pages));
+
+  D.compactWrap.className = 'compact' + (S.ui.mobile ? ' hide' : '');
+  D.compactWrap.textContent = '';
+  const ct = h('table', { class: 'ct', 'aria-label': 'جدول الاتصال المختصر' });
+  ct.appendChild(h('thead', {}, [h('tr', {}, ['مجموعة', 'عمارة', 'شقة', 'أرقام الموبايل'].map((x) => h('th', { text: x })))]));
+  const ctb = h('tbody');
+  shown.forEach((r) => {
+    const cell = h('td', {}, [phoneNode(r, 5)]);
+    if (r[6]) cell.appendChild(phoneNode(r, 6));
+    cell.appendChild(h('button', { class: 'detail', type: 'button', onclick: () => openRow(r) }, (logs[r[0]] && logs[r[0]].outcome) || 'تفاصيل ومتابعة'));
+    ctb.appendChild(h('tr', { 'data-rid': r[0], class: r === lastRec ? 'last' : '' }, [
+      h('td', {}, h('bdi', { text: r[1] })),
+      h('td', {}, h('bdi', { text: r[2] || '—' })),
+      h('td', {}, h('bdi', { text: r[3] })),
+      cell,
+    ]));
+  });
+  ct.appendChild(ctb);
+  D.compactWrap.appendChild(ct);
+
+  D.fullWrap.className = 'scroll ' + (S.ui.mobile ? 'comfort' : 'wide');
+  D.fullWrap.textContent = '';
+  const ft = h('table', { class: 't' });
+  ft.appendChild(h('thead', {}, [h('tr', {}, ['المجموعة', 'العمارة', 'الشقة', 'المالك', 'Phone', 'Mobile', 'المتابعة', 'العنوان', 'القطاع', 'ملاحظات'].map((x) => h('th', { text: x })))]));
+  const ftb = h('tbody');
+  shown.forEach((r) => {
+    ftb.appendChild(h('tr', { 'data-rid': r[0], class: r === lastRec ? 'last' : '' }, [
+      h('td', { 'data-label': 'مجموعة' }, h('bdi', { text: r[1] })),
+      h('td', { 'data-label': 'عمارة' }, h('bdi', { text: r[2] || 'غير موجود' })),
+      h('td', { 'data-label': 'شقة' }, h('bdi', { text: r[3] })),
+      h('td', { 'data-label': 'المالك', class: 'owner' }, r[4]),
+      h('td', { 'data-label': 'Phone', class: 'num' }, phoneNode(r, 5)),
+      h('td', { 'data-label': 'Mobile', class: 'num' }, phoneNode(r, 6)),
+      h('td', { 'data-label': 'المتابعة', class: 'follow' }, h('button', { class: 'btn btn-sm', type: 'button', onclick: () => openRow(r) }, (logs[r[0]] && logs[r[0]].outcome) || 'سجل النتيجة')),
+      h('td', { 'data-label': 'العنوان', class: 'sec' }, h('bdi', { text: r[1] + r[2] + r[3] })),
+      h('td', { 'data-label': 'القطاع', class: 'sec' }, h('bdi', { text: r[8] })),
+      h('td', { 'data-label': 'ملاحظات', class: 'sec' }, r[9] || 'بدون ملاحظات'),
+    ]));
+  });
+  ft.appendChild(ftb);
+  D.fullWrap.appendChild(ft);
+
+  D.jump.textContent = '';
+  const num = h('input', { type: 'number', min: '1', max: String(pages), value: String(current + 1), style: 'width:90px' });
+  D.jump.appendChild(h('label', {}, ['روح لصفحة ', num]));
+  D.jump.appendChild(h('button', { class: 'btn btn-sm', type: 'button', onclick: () => {
+    const n = Number(num.value); if (Number.isInteger(n) && n >= 1 && n <= pages) { S.ui.page = n - 1; refreshTable(); }
+  } }, 'اعرض'));
+}
+
+function goLast() {
+  const pos = posOf(S.sys.id);
+  const rec = S.rows.filter((r) => r[1] === pos.g && r[2] === pos.b && r[3] === pos.a)[0];
+  if (!rec) return;
+  setFilters({ q: '', g: [], b: [], a: [], s: [] });
+  if (D.q) D.q.value = '';
+  const idx = S.rows.indexOf(rec);
+  S.ui.page = Math.floor(idx / S.ui.size);
+  computeOptions(); refreshPicksAll(); refreshTable();
+  setTimeout(() => {
+    const el = document.querySelector('[data-rid="' + rec[0] + '"]');
+    if (el) el.scrollIntoView({ block: 'center' });
+  }, 120);
+}
+
+function markLast(r) {
+  S.positions[S.sys.id] = { g: r[1], b: r[2], a: r[3] };
+  saveState();
+}
+
+// ---------- row dialog ----------
+let dlg = null;
+function openRow(r) {
+  markLast(r);
+  const logs = logsOf(S.sys.id);
+  const cur = logs[r[0]] || { outcome: '', note: '' };
+  if (!dlg) { dlg = h('dialog'); document.body.appendChild(dlg); }
+  dlg.textContent = '';
+  const status = h('p', { class: 'status' });
+  const sel = h('select');
+  sel.appendChild(h('option', { value: '' }, 'لسه متسجلش'));
+  ['بيع', 'إيجار', 'مش مهتم', 'مردش'].forEach((v) => { const o = h('option', { value: v }, v); if (cur.outcome === v) o.selected = true; sel.appendChild(o); });
+  const note = h('textarea', { maxlength: '80' });
+  note.value = cur.note || '';
+  const unit = r[1] + (r[2] ? ' / ' + r[2] : '') + ' / ' + r[3];
+  const close = () => { dlg.close(); };
+  dlg.appendChild(h('h3', { text: r[4] || 'بدون اسم' }));
+  dlg.appendChild(h('p', {}, ['مجموعة ', h('bdi', { text: r[1] }), ' · عمارة ', h('bdi', { text: r[2] || 'غير موجود' }), ' · شقة ', h('bdi', { text: r[3] })]));
+  dlg.appendChild(h('p', {}, ['العنوان: ', h('bdi', { text: r[1] + r[2] + r[3] || 'غير موجود' }), h('br'), 'القطاع: ', h('bdi', { text: r[8] || 'غير موجود' }), h('br'), 'ملاحظات: ' + (r[9] || 'بدون ملاحظات')]));
+  dlg.appendChild(h('div', { class: 'tools' }, [phoneNode(r, 5), phoneNode(r, 6)]));
+  dlg.appendChild(h('label', {}, ['نتيجة المكالمة', sel]));
+  dlg.appendChild(h('label', {}, ['ملاحظة قصيرة، ٨٠ حرف بحد أقصى', note]));
+  dlg.appendChild(h('p', { class: 'cap', text: 'السجل بيتحفظ جوه التطبيق على جهازك.' }));
+  dlg.appendChild(status);
+  dlg.appendChild(h('div', { class: 'tools' }, [
+    h('button', { class: 'btn btn-primary', type: 'button', onclick: () => {
+      const next = Object.assign({}, logsOf(S.sys.id));
+      next[r[0]] = { outcome: sel.value, note: note.value };
+      S.logs[S.sys.id] = next; saveState(); status.textContent = 'اتحفظ.'; refreshTable();
+    } }, 'احفظ السجل'),
+    h('button', { class: 'btn btn-sm', type: 'button', onclick: () => {
+      const text = 'مجموعة ' + r[1] + '، عمارة ' + r[2] + '، شقة ' + r[3] + '، ' + r[4] + '\nالنتيجة: ' + sel.value + '\n' + note.value;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { status.textContent = 'اتنسخ.'; }, () => { status.textContent = 'مش قادر أنسخ.'; });
+    } }, 'انسخ المتابعة'),
+    h('button', { class: 'btn btn-sm', type: 'button', onclick: () => { addClient(unit, r[4] || ''); close(); } }, 'سجّله كعميل'),
+    h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: () => {
+      const next = Object.assign({}, logsOf(S.sys.id)); delete next[r[0]];
+      S.logs[S.sys.id] = next; saveState(); status.textContent = 'اتمسح السجل.'; refreshTable();
+    } }, 'امسح السجل'),
+    h('button', { class: 'btn btn-sm', type: 'button', onclick: close }, 'اقفل'),
+  ]));
+  dlg.showModal();
+}
+
+// ---------- clients ----------
+const C = {};
+function clientsSection() {
+  const sec = h('section', { class: 'group' });
+  sec.appendChild(h('h2', { text: 'العملاء: ' + fmt(S.clients.length) }));
+  sec.appendChild(h('p', { class: 'cap', text: 'سجّل هنا كل عميل اتكلمت معاه وورّيته وحدة، وحدد طلبه بيع ولا إيجار. القائمة بتتحفظ جوه التطبيق وتفضل موجودة.' }));
+  C.name = h('input', { type: 'text', placeholder: 'اسم العميل' });
+  C.unit = h('input', { type: 'text', placeholder: 'الوحدة: مجموعة / عمارة / شقة' });
+  C.type = 'بيع';
+  const typeRow = h('div', { class: 'picks' });
+  ['بيع', 'إيجار'].forEach((t) => {
+    const b = h('button', { class: 'btn btn-sm', type: 'button', 'aria-pressed': t === C.type ? 'true' : 'false', onclick: () => {
+      C.type = t;
+      Array.from(typeRow.children).forEach((x) => x.setAttribute('aria-pressed', x.textContent === t ? 'true' : 'false'));
+    } }, t);
+    typeRow.appendChild(b);
+  });
+  C.status = h('p', { class: 'status' });
+  const addBtn = h('button', { class: 'btn btn-primary', type: 'button', onclick: () => {
+    const name = C.name.value.trim(), unit = C.unit.value.trim();
+    if (!name || !unit) { C.status.textContent = 'اكتب اسم العميل والوحدة الأول.'; return; }
+    S.clients.unshift({ id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name, unit: unit, type: C.type, at: new Date().toISOString().slice(0, 10) });
+    saveState();
+    C.name.value = ''; C.unit.value = '';
+    C.status.textContent = 'اتحفظ.';
+    render();
+  } }, 'أضف العميل');
+  sec.appendChild(h('div', { class: 'field' }, [h('span', {}, 'العميل'), C.name]));
+  sec.appendChild(h('div', { class: 'field' }, [h('span', {}, 'الوحدة'), C.unit]));
+  sec.appendChild(h('div', { class: 'field' }, [h('span', {}, 'الطلب'), typeRow]));
+  sec.appendChild(h('div', { class: 'tools' }, [addBtn]));
+  sec.appendChild(C.status);
+  if (S.clients.length) {
+    const search = h('input', { type: 'text', placeholder: 'دوّر في العملاء' });
+    const list = h('div');
+    const draw = () => {
+      const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const shown = terms.length ? S.clients.filter((c) => terms.every((t) => (c.name + ' ' + c.unit + ' ' + c.type).toLowerCase().includes(t))) : S.clients;
+      list.textContent = '';
+      const t = h('table', { class: 't', 'aria-label': 'قائمة العملاء' });
+      t.appendChild(h('thead', {}, [h('tr', {}, ['العميل', 'الوحدة', 'الطلب', 'التاريخ', ''].map((x) => h('th', { text: x })))]));
+      const tb = h('tbody');
+      shown.forEach((c) => {
+        tb.appendChild(h('tr', {}, [
+          h('td', { class: 'owner' }, c.name),
+          h('td', {}, h('bdi', { text: c.unit })),
+          h('td', {}, h('span', { class: 'tag' + (c.type === 'إيجار' ? ' tag-rent' : '') }, c.type)),
+          h('td', { class: 'sec' }, h('bdi', { text: c.at })),
+          h('td', {}, h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: () => {
+            S.clients = S.clients.filter((x) => x.id !== c.id); saveState(); render();
+          } }, 'امسح')),
+        ]));
+      });
+      t.appendChild(tb);
+      list.appendChild(h('div', { class: 'scroll' }, t));
+      if (!shown.length) list.appendChild(h('p', { class: 'cap', text: 'مفيش عميل مطابق.' }));
+    };
+    search.addEventListener('input', draw);
+    sec.appendChild(h('div', { class: 'field' }, [h('span', {}, 'دوّر في العملاء'), search]));
+    sec.appendChild(list);
+    draw();
+  } else {
+    sec.appendChild(h('div', { class: 'callout' }, [h('b', { text: 'لسه مفيش عملاء' }), h('span', {}, 'أول ما تسجل عميل، هيظهر هنا بالوحدة وطلبها، وتقدر ترجع له في أي وقت.')]));
+  }
+  return sec;
+}
+function addClient(unit, name) {
+  render();
+  if (C.unit) { C.unit.value = unit; }
+  if (C.name && name && !C.name.value) C.name.value = name;
+  const sec = C.unit ? C.unit.closest('section') : null;
+  if (sec) sec.scrollIntoView({ block: 'start' });
+  if (C.name) C.name.focus();
+}
+
+// ---------- install ----------
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; render(); });
+window.addEventListener('appinstalled', () => { deferredPrompt = null; render(); });
+function installSection() {
+  const sec = h('section', { class: 'group' });
+  sec.appendChild(h('h2', { text: 'تثبيت التطبيق على الموبايل' }));
+  if (deferredPrompt) {
+    sec.appendChild(h('div', { class: 'tools' }, [h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { deferredPrompt.prompt(); deferredPrompt = null; } }, 'ثبّت التطبيق')]));
+  }
+  const steps = h('ol', { class: 'steps' });
+  ['افتح الرابط ده في كروم على الموبايل.', 'دوس على النقط الثلاثة (⋮) اللي فوق على اليمين.', 'اختار «تثبيت التطبيق» (Install app)، ولو مش موجودة اختار «إضافة إلى الشاشة الرئيسية».', 'دوس «تثبيت». هتلاقي أيقونة على شاشتك تفتح التطبيق على طول.'].forEach((s) => steps.appendChild(h('li', { text: s })));
+  sec.appendChild(steps);
+  sec.appendChild(h('p', { class: 'cap', text: 'بعد أول فتحة بإنترنت، التطبيق بيفتح ويشتغل من غير إنترنت. ملفاتك وعملاؤك محفوظين على جهازك بس.' }));
+  return sec;
+}
+
+function aboutSection() {
+  const sec = h('section', { class: 'group' });
+  sec.appendChild(h('h2', { text: 'عن التطبيق' }));
+  sec.appendChild(h('div', { class: 'callout' }, [
+    h('b', { text: 'الأرقام غير المؤكدة بتظهر للمراجعة' }),
+    h('span', {}, 'الرقم اللي مش بيتقرا كرقم صحيح بيظهر كنص من غير زر اتصال، والرقم المصري بيتحول لصيغة دولية تلقائيا. التحقق من التنسيق مش ضمان إن الخط شغال.'),
+  ]));
+  sec.appendChild(h('p', { class: 'cap', text: 'كل حاجة بتتحفظ على جهازك جوه التطبيق: الملفات، مكان الوقوف، الفلاتر، سجل المكالمات، والعملاء. مفيش أي بيانات بتترفع لأي مكان. مسح بيانات الموقع من كروم بيمسح كل حاجة.' }));
+  sec.appendChild(h('p', { class: 'cap', text: 'مفيش اتصال أو رسالة بتتبعت تلقائيا. دوس على الرقم عشان تفتح الاتصال بنفسك.' }));
+  return sec;
+}
+
+// ---------- start ----------
+async function init() {
+  try {
+    const st = await idbGet('kv', 'state');
+    if (st && st.v) {
+      S.filters = st.v.filters || {};
+      S.positions = st.v.positions || {};
+      S.logs = st.v.logs || {};
+      S.clients = Array.isArray(st.v.clients) ? st.v.clients : [];
+    }
+    S.library = (await idbAll('library')).sort((a, b) => b.addedAt - a.addedAt);
+    render();
+    const active = st && st.v && st.v.active;
+    if (active && S.library.some((f) => f.id === active)) await openSystem(active);
+  } catch (e) {
+    render();
+    const app = $('#app');
+    app.insertBefore(h('div', { class: 'callout warn' }, [h('b', { text: 'مشكلة في التخزين' }), h('span', {}, 'المتصفح مش مسامح التطبيق يخزن على الجهاز. جرّب تفتحه في كروم عادي مش في وضع التخفي.')]), app.firstChild);
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+init();
+</script>
+</body>
+</html>
