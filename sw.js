@@ -1,4 +1,4 @@
-const CACHE = 'dialer-v1';
+const CACHE = 'dialer-v3';
 const BASE = new URL('./', self.location).href;
 const ASSETS = [BASE, BASE + 'index.html', BASE + 'manifest.webmanifest', BASE + 'icon-192.png', BASE + 'icon-512.png'];
 

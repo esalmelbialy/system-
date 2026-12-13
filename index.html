@@ -70,7 +70,9 @@ table.t th,table.t td{padding:9px 12px;border-bottom:1px solid var(--hair);verti
 table.t tr:nth-child(even){background:#faf9f8}
 .t .owner{min-width:230px;max-width:290px}
 .t .sec{min-width:120px;max-width:300px}
-.phone{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.phones{display:grid;gap:2px;justify-items:start}
+.phone{display:inline-flex;align-items:center;min-height:36px;color:var(--accent);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.flag{display:block;font-size:11px;color:var(--warn-ink)}
 .invalid{display:grid;gap:2px;white-space:nowrap;color:var(--ink-2)}
 .invalid small{font-size:12px}
 .compact{display:none}
@@ -78,7 +80,8 @@ table.ct{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;t
 table.ct th,table.ct td{border-bottom:1px solid var(--hair);padding:7px 2px;overflow-wrap:anywhere;vertical-align:top}
 table.ct th{background:var(--raised);font-weight:600;font-size:11px;padding-block:12px;white-space:nowrap}
 table.ct tr:nth-child(even){background:#faf9f8}
-.ct .phone{display:flex;justify-content:center;min-height:44px;font-size:13px}
+.ct .phones{justify-items:center}
+.ct .phone{display:flex;justify-content:center;min-height:36px;font-size:13px}
 .ct .invalid{white-space:normal;overflow-wrap:anywhere;font-size:12px}
 .detail{display:block;width:100%;min-height:44px;padding:6px 0;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:11px;text-decoration:underline;cursor:pointer}
 .last td{box-shadow:inset 3px 0 0 var(--accent);background:var(--accent-soft)!important}
@@ -118,6 +121,45 @@ dialog textarea{height:88px;resize:vertical}
 ol.steps{padding-inline-start:20px;line-height:1.9}
 .hero-empty{display:grid;gap:10px;justify-items:start;padding:14px;border:1px dashed var(--hair);border-radius:12px;background:var(--raised)}
 @media(max-width:700px){.compact{display:block;margin-block:14px}.compact.hide{display:none}.scroll.wide{display:none}.scroll.comfort{overflow-x:visible}}
+
+.files{display:grid;gap:8px;margin-block:10px}
+.file{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid var(--hair);border-radius:12px;background:#fff;padding:12px 14px;font:inherit;cursor:pointer;color:var(--ink)}
+.file:hover{background:#faf7f4}
+.file.on{border-color:var(--accent);background:var(--accent-soft)}
+.file .fname{font-weight:700;font-size:15.5px;display:block;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .fmeta{font-size:12px;color:var(--ink-2);display:block}
+.file .fgo{margin-inline-start:auto;font-size:12.5px;color:var(--accent);font-weight:700;white-space:nowrap}
+.addbar{display:grid;gap:6px;padding:14px;border:1px dashed var(--hair);border-radius:14px;background:var(--raised)}
+.addbar b{font-size:15px}
+.bigbtn{display:flex;align-items:center;gap:10px;width:100%;justify-content:center;min-height:52px;font-size:16px;font-weight:700;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-family:inherit;cursor:pointer}
+.bigbtn:active{background:#2c5f52}
+.cl{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--hair);border-inline-start-width:5px;border-radius:12px;background:#fff;cursor:pointer;width:100%;text-align:start;font:inherit;color:var(--ink)}
+.cl:hover{background:#faf7f4}
+.cl .cn{font-weight:700;font-size:15.5px}
+.cl .cu{font-size:12.5px;color:var(--ink-2)}
+.cl .cp{margin-inline-start:auto;font-size:13px;font-weight:600;color:var(--ink-2)}
+.clrow{display:flex;align-items:center;gap:10px}
+.clist{display:grid;gap:8px;margin-block:12px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.dot{width:9px;height:9px;border-radius:999px;display:inline-block}
+.sheet{border:1px solid var(--hair);border-radius:16px;padding:0;max-width:560px;width:calc(100% - 20px);max-height:90vh;overflow:auto;color:var(--ink);font:inherit;background:#fff}
+.sheet-head{position:sticky;top:0;background:#fff;padding:16px 18px 10px;border-bottom:1px solid var(--hair);display:flex;align-items:center;gap:10px;z-index:2}
+.sheet-head h3{margin:0;font-size:18px}
+.sheet-body{padding:14px 18px 20px}
+.form{display:grid;gap:10px}
+@media(min-width:560px){.form{grid-template-columns:1fr 1fr}.form .wide{grid-column:1/-1}}
+.fld{display:grid;gap:4px;font-size:13.5px;font-weight:700}
+.fld .lb{display:flex;align-items:center;gap:7px}
+.fld svg{width:19px;height:19px;flex:0 0 auto;color:var(--accent)}
+.fld input,.fld textarea{font-weight:400;font-size:15px}
+.fld textarea{min-height:84px;resize:vertical}
+.pg{display:grid;gap:14px}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--hair);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.pcard{border:1px solid var(--hair);border-radius:14px;padding:14px;background:#fff}
+.pcard h3{margin:0 0 6px;font-size:19px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}
+.kv b{color:var(--ink-2);font-weight:600}
+.money{font-weight:700}
 </style>
 </head>
 <body>
@@ -218,28 +260,65 @@ function flushState() {
 window.addEventListener('pagehide', flushState);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushState(); });
 const filtersOf = (id) => S.filters[id] || { q: '', g: [], b: [], a: [], s: [] };
-const setFilters = (f) => { S.filters[S.sys.id] = f; saveState(); };
+const setFilters = (f) => { S.filters[S.sys.name] = f; saveState(); };
 const posOf = (id) => S.positions[id] || { g: '', b: '', a: '' };
 const logsOf = (id) => S.logs[id] || {};
 
 // ---------- phones ----------
-function phoneToTel(raw) {
-  let d = normTel(toLatin(String(raw || '').trim()));
+function normNumber(raw) {
+  let d = String(raw).replace(/[^\d+]/g, '');
   if (!d) return '';
-  if (d.startsWith('00')) d = '+' + d.slice(2);
-  if (d.startsWith('+')) return d.length >= 8 ? d : '';
-  if (d.length === 11 && d.startsWith('01')) return '+20' + d.slice(1);
-  if (d.length === 10 && d.startsWith('1')) return '+20' + d;
+  if (d.indexOf('+') > 0) return '';
+  if (d.slice(0, 2) === '00') d = '+' + d.slice(2);
+  if (d[0] === '+') {
+    const dig = d.slice(1);
+    if (!/^\d+$/.test(dig)) return '';
+    if (dig.slice(0, 2) === '20') {
+      let rest = dig.slice(2);
+      if (rest[0] === '0') rest = rest.slice(1);
+      if (rest.length === 10 && rest[0] === '1') return '+20' + rest;
+      return '';
+    }
+    if (dig.length >= 8 && dig.length <= 15) return d;
+    return '';
+  }
+  if (!/^\d+$/.test(d)) return '';
+  if (d.length === 11 && d.slice(0, 2) === '01') return '+20' + d.slice(1);
+  if (d.length === 12 && d.slice(0, 2) === '20') return '+20' + d.slice(2);
+  if (d.length === 10 && d[0] === '1') return '+20' + d;
   if (d.length >= 8 && d.length <= 15) return d;
   return '';
 }
-function splitPhones(cell) {
-  if (!cell) return [];
-  const found = String(cell).match(/(?:\+|00)?\d[\d\s()\-]{5,}\d/g) || [];
-  const out = [];
-  for (const raw of found) { const t = phoneToTel(raw); if (t && out.indexOf(t) < 0) out.push(t); if (out.length === 2) break; }
-  if (!out.length) { const t = phoneToTel(cell); if (t) out.push(t); }
-  return out;
+const digitCount = (x) => String(x).replace(/\D/g, '').length;
+
+// One cell can hold several numbers: split on spaces, commas, Arabic commas,
+// semicolons, slashes, brackets, newlines, or two runs jammed together.
+function parsePhones(cell) {
+  const raw = String(cell == null ? '' : cell).trim();
+  if (!raw) return { numbers: [], ambiguous: false, raw: '' };
+  const chunks = [];
+  toLatin(raw).split('+').forEach((part, i) => {
+    const sign = i === 0 ? '' : '+';
+    const toks = part.split(/[^0-9]+/).filter(Boolean);
+    if (!toks.length) { if (sign) chunks.push(sign); return; }
+    toks.forEach((t, j) => chunks.push((j === 0 ? sign : '') + t));
+  });
+  const nums = [];
+  let cur = '', bad = false;
+  const flush = () => {
+    if (!cur) return;
+    const t = normNumber(cur);
+    if (t) { if (nums.indexOf(t) < 0) nums.push(t); } else bad = true;
+    cur = '';
+  };
+  chunks.forEach((tok) => {
+    if (tok[0] === '+' && cur && digitCount(cur) >= 6) { flush(); cur = tok; return; }
+    if (tok.slice(0, 2) === '00' && cur && digitCount(cur) >= 6) { flush(); cur = tok; return; }
+    if (cur && digitCount(cur) + digitCount(tok) > 15) { flush(); cur = tok; return; }
+    cur = cur ? cur + tok : tok;
+  });
+  flush();
+  return { numbers: nums, ambiguous: bad, raw: raw };
 }
 
 // ---------- xlsx / csv ----------
@@ -390,9 +469,7 @@ function buildRows(sheet, map, hasHeader, prefix) {
     const r = sheet[i]; if (!r) continue;
     const g = cell(r, 'group'), b = cell(r, 'building'), a = cell(r, 'apt'), o = cell(r, 'owner');
     if (!g && !b && !a && !o) continue;
-    const p1 = splitPhones(cell(r, 'phone1')), p2 = splitPhones(cell(r, 'phone2'));
-    const bits = (p1.length ? 1 : 0) | (p2.length ? 2 : 0);
-    out.push([prefix + '-' + i, g, b, a, o, p1[0] || cell(r, 'phone1'), p2[0] || cell(r, 'phone2'), String(bits), cell(r, 'sector'), cell(r, 'notes')]);
+    out.push([prefix + '-' + i, g, b, a, o, cell(r, 'phone1'), cell(r, 'phone2'), '0', cell(r, 'sector'), cell(r, 'notes')]);
   }
   return out;
 }
@@ -414,7 +491,7 @@ async function openSystem(id) {
   S.keys = computeKeys(rec.rows);
   S.index = null;
   S.ui.page = 0;
-  S.ui.q = filtersOf(id).q;
+  S.ui.q = filtersOf(rec.name).q;
   saveState();
   render();
   setTimeout(() => { S.index = buildIndex(S.rows); render(); }, 30);
@@ -423,6 +500,16 @@ function closeSystem() { S.sys = null; S.rows = []; S.keys = null; S.index = nul
 
 // ---------- render: shell ----------
 function renderHeader() {
+  if (S.ui.view && S.ui.view.kind === 'client') {
+    const c = S.clients.filter((x) => x.id === S.ui.view.id)[0];
+    $('#title').textContent = c ? (c.name || 'عميل') : 'عميل';
+    const unit = c ? [c.group, c.building, c.apt].filter(Boolean).join(' / ') : '';
+    $('#fact').textContent = c ? [unit, c.price].filter(Boolean).join(' · ') : '';
+    $('#intro').style.display = 'none';
+    return;
+  }
+  $('#intro').style.display = '';
+  $('#title').textContent = 'قائمة الملاك، جاهزة للمكالمات';
   const fact = S.sys ? fmt(S.rows.length) + ' سجل · ' + S.sys.name : S.library.length ? S.library.length + ' ملف في المكتبة' : 'لسه مفيش ملفات';
   $('#fact').textContent = fact;
   $('#intro').textContent = S.sys
@@ -433,9 +520,11 @@ function render() {
   renderHeader();
   const app = $('#app');
   app.textContent = '';
+  if (S.ui.view && S.ui.view.kind === 'client') { app.appendChild(clientPage(S.ui.view.id)); return; }
   app.appendChild(librarySection());
-  if (S.sys) app.appendChild(dialerSection());
+  app.appendChild(addClientSection());
   app.appendChild(clientsSection());
+  if (S.sys) app.appendChild(dialerSection());
   app.appendChild(installSection());
   app.appendChild(aboutSection());
 }
@@ -443,30 +532,29 @@ function render() {
 // ---------- library ----------
 function librarySection() {
   const sec = h('section', { class: 'group' }, [h('h2', { text: 'مكتبة الملفات' })]);
-  sec.appendChild(h('p', { class: 'cap', text: 'كل ملف بتضيفه بيفضل محفوظ هنا وتقدر تفتحه في أي وقت. الملفات بتتخزن على جهازك بس.' }));
   if (S.library.length) {
-    const wrap = h('div', { class: 'systems' });
+    sec.appendChild(h('p', { class: 'cap', text: 'دوس على أي ملف يفتح على طول. الملفات محفوظة على جهازك.' }));
+    const wrap = h('div', { class: 'files' });
     S.library.forEach((f) => {
       const on = S.sys && S.sys.id === f.id;
-      const chip = h('span', { class: 'sys' + (on ? ' sys-on' : '') }, [
-        h('button', { class: 'sys-btn', type: 'button', onclick: () => openSystem(f.id) }, [
-          h('bdi', { text: f.name }),
-          h('small', { text: fmt(f.count) + ' سجل' }),
+      const row = h('div', { class: 'clrow' }, [
+        h('button', { class: 'file' + (on ? ' on' : ''), type: 'button', onclick: () => openSystem(f.id) }, [
+          h('span', {}, [h('span', { class: 'fname', text: f.name }), h('span', { class: 'fmeta', text: fmt(f.count) + ' سجل' })]),
+          h('span', { class: 'fgo', text: on ? 'مفتوح' : 'افتح' }),
         ]),
+        h('button', { class: 'x', type: 'button', 'aria-label': 'شيل ' + f.name, onclick: () => removeFile(f.id) }, '×'),
       ]);
-      chip.appendChild(h('button', { class: 'x', type: 'button', 'aria-label': 'شيل ' + f.name, onclick: () => removeFile(f.id) }, '×'));
-      wrap.appendChild(chip);
+      wrap.appendChild(row);
     });
     sec.appendChild(wrap);
   } else {
-    sec.appendChild(h('div', { class: 'hero-empty' }, [
+    sec.appendChild(h('div', { class: 'addbar' }, [
       h('b', { text: 'ابدأ بإضافة ملف Excel' }),
-      h('span', { class: 'cap', text: 'مثال: ملف فيه أعمدة المجموعة والعمارة والشقة واسم المالك وأرقام الموبايل.' }),
+      h('span', { class: 'cap', text: 'أي ملف فيه أعمدة المجموعة والعمارة والشقة واسم المالك والأرقام. بيتقري على جهازك ومش بيترفع لأي مكان.' }),
     ]));
   }
   const addRow = h('div', { class: 'tools' }, [
-    h('button', { class: 'btn btn-primary', type: 'button', onclick: pickFile }, 'أضف ملف Excel'),
-    h('span', { class: 'cap', text: 'بيتقري في المتصفح على جهازك، ومش بيترفع لأي مكان.' }),
+    h('button', { class: 'btn btn-primary', type: 'button', onclick: pickFile }, S.library.length ? 'أضف ملف Excel تاني' : 'أضف ملف Excel'),
   ]);
   sec.appendChild(addRow);
   if (S.ui.busy) sec.appendChild(h('p', { class: 'status', text: S.ui.busy }));
@@ -578,7 +666,7 @@ const DIM_POS = { g: 1, b: 2, a: 3, s: 8 };
 const DIM_CAP = { g: 12, b: 12, a: 12, s: 17 };
 S.ui.pickText = {}; S.ui.more = {}; S.ui.opts = {};
 
-function currentFilters() { return filtersOf(S.sys.id); }
+function currentFilters() { return filtersOf(S.sys.name); }
 function optsFor(dim) { return S.ui.opts[dim] || []; }
 function computeOptions() {
   const f = currentFilters();
@@ -607,11 +695,15 @@ function matches(row, idx) {
 }
 
 function phoneNode(r, pos) {
-  const display = r[pos];
-  if (!display) return h('span', { class: 'muted' }, 'بدون رقم');
-  const valid = (Number(r[7]) & (pos === 5 ? 1 : 2)) !== 0;
-  if (!valid) return h('span', { class: 'invalid' }, [h('bdi', { text: display }), h('small', {}, 'محتاج مراجعة')]);
-  return h('a', { class: 'phone', href: 'tel:' + display, dir: 'ltr', title: display }, display);
+  const p = parsePhones(r[pos]);
+  if (!p.raw) return h('span', { class: 'muted' }, 'بدون رقم');
+  if (!p.numbers.length) return h('span', { class: 'invalid' }, [h('bdi', { text: p.raw }), h('small', {}, '⚠ محتاج مراجعة')]);
+  const wrap = h('span', { class: 'phones' });
+  p.numbers.forEach((tel) => {
+    wrap.appendChild(h('a', { class: 'phone', href: 'tel:' + tel, dir: 'ltr', title: tel }, tel));
+  });
+  if (p.ambiguous) wrap.appendChild(h('small', { class: 'flag' }, '⚠ جزء من الخانة محتاج مراجعة'));
+  return wrap;
 }
 
 function dialerSection() {
@@ -745,11 +837,11 @@ function refreshPicksAll() { ['g', 'b', 'a', 's'].forEach(refreshPicks); }
 function refreshTools() {
   if (!D.tools) return;
   D.tools.textContent = '';
-  const pos = posOf(S.sys.id);
+  const pos = posOf(S.sys.name);
   const hasPos = pos.g || pos.b || pos.a;
   if (hasPos) {
     D.tools.appendChild(h('button', { class: 'btn btn-sm', type: 'button', onclick: goLast }, 'روح لآخر وحدة اشتغلت عليها'));
-    D.tools.appendChild(h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: () => { S.positions[S.sys.id] = { g: '', b: '', a: '' }; saveState(); refreshTools(); refreshTable(); } }, 'امسح المكان المحفوظ'));
+    D.tools.appendChild(h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: () => { S.positions[S.sys.name] = { g: '', b: '', a: '' }; saveState(); refreshTools(); refreshTable(); } }, 'امسح المكان المحفوظ'));
   }
   D.tools.appendChild(h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: () => {
     setFilters({ q: '', g: [], b: [], a: [], s: [] });
@@ -789,9 +881,9 @@ function refreshTable() {
   S.ui.page = current;
   const start = current * size;
   const shown = found.slice(start, start + size);
-  const pos = posOf(S.sys.id);
+  const pos = posOf(S.sys.name);
   const lastRec = (pos.g || pos.b || pos.a) ? S.rows.filter((r) => r[1] === pos.g && r[2] === pos.b && r[3] === pos.a)[0] : null;
-  const logs = logsOf(S.sys.id);
+  const logs = logsOf(S.sys.name);
 
   D.countCap.textContent = !S.index && (currentFilters().q || '').trim()
     ? 'بجهز البحث...'
@@ -853,7 +945,7 @@ function refreshTable() {
 }
 
 function goLast() {
-  const pos = posOf(S.sys.id);
+  const pos = posOf(S.sys.name);
   const rec = S.rows.filter((r) => r[1] === pos.g && r[2] === pos.b && r[3] === pos.a)[0];
   if (!rec) return;
   setFilters({ q: '', g: [], b: [], a: [], s: [] });
@@ -868,7 +960,7 @@ function goLast() {
 }
 
 function markLast(r) {
-  S.positions[S.sys.id] = { g: r[1], b: r[2], a: r[3] };
+  S.positions[S.sys.name] = { g: r[1], b: r[2], a: r[3] };
   saveState();
 }
 
@@ -876,7 +968,7 @@ function markLast(r) {
 let dlg = null;
 function openRow(r) {
   markLast(r);
-  const logs = logsOf(S.sys.id);
+  const logs = logsOf(S.sys.name);
   const cur = logs[r[0]] || { outcome: '', note: '' };
   if (!dlg) { dlg = h('dialog'); document.body.appendChild(dlg); }
   dlg.textContent = '';
@@ -884,7 +976,7 @@ function openRow(r) {
   const sel = h('select');
   sel.appendChild(h('option', { value: '' }, 'لسه متسجلش'));
   ['بيع', 'إيجار', 'مش مهتم', 'مردش'].forEach((v) => { const o = h('option', { value: v }, v); if (cur.outcome === v) o.selected = true; sel.appendChild(o); });
-  const note = h('textarea', { maxlength: '80' });
+  const note = h('textarea', { style: 'min-height:90px' });
   note.value = cur.note || '';
   const unit = r[1] + (r[2] ? ' / ' + r[2] : '') + ' / ' + r[3];
   const close = () => { dlg.close(); };
@@ -893,23 +985,38 @@ function openRow(r) {
   dlg.appendChild(h('p', {}, ['العنوان: ', h('bdi', { text: r[1] + r[2] + r[3] || 'غير موجود' }), h('br'), 'القطاع: ', h('bdi', { text: r[8] || 'غير موجود' }), h('br'), 'ملاحظات: ' + (r[9] || 'بدون ملاحظات')]));
   dlg.appendChild(h('div', { class: 'tools' }, [phoneNode(r, 5), phoneNode(r, 6)]));
   dlg.appendChild(h('label', {}, ['نتيجة المكالمة', sel]));
-  dlg.appendChild(h('label', {}, ['ملاحظة قصيرة، ٨٠ حرف بحد أقصى', note]));
+  const linkedNow = clientsForUnit(r[1], r[2], r[3]);
+  if (linkedNow.length) {
+    const c0 = linkedNow[0];
+    dlg.appendChild(h('p', { class: 'cap' }, ['العميل المسجل على الوحدة دي: ', h('b', { text: c0.name || c0.phone || 'بدون اسم' })]));
+  }
+  dlg.appendChild(h('label', {}, ['تفاصيل ومتابعة (بتتحفظ في العميل)', note]));
   dlg.appendChild(h('p', { class: 'cap', text: 'السجل بيتحفظ جوه التطبيق على جهازك.' }));
   dlg.appendChild(status);
   dlg.appendChild(h('div', { class: 'tools' }, [
     h('button', { class: 'btn btn-primary', type: 'button', onclick: () => {
-      const next = Object.assign({}, logsOf(S.sys.id));
+      const next = Object.assign({}, logsOf(S.sys.name));
       next[r[0]] = { outcome: sel.value, note: note.value };
-      S.logs[S.sys.id] = next; saveState(); status.textContent = 'اتحفظ.'; refreshTable();
-    } }, 'احفظ السجل'),
+      S.logs[S.sys.name] = next;
+      const linked = clientsForUnit(r[1], r[2], r[3]);
+      if (linked.length) {
+        const c = linked[0];
+        saveClient(c.id, { details: note.value || c.details || '', lastOutcome: sel.value });
+        status.textContent = 'اتحفظ في العميل' + (c.name ? ' ' + c.name : '') + '.';
+      } else {
+        saveState();
+        status.textContent = 'اتحفظ.';
+      }
+      refreshTable();
+    } }, 'احفظ المتابعة'),
     h('button', { class: 'btn btn-sm', type: 'button', onclick: () => {
       const text = 'مجموعة ' + r[1] + '، عمارة ' + r[2] + '، شقة ' + r[3] + '، ' + r[4] + '\nالنتيجة: ' + sel.value + '\n' + note.value;
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { status.textContent = 'اتنسخ.'; }, () => { status.textContent = 'مش قادر أنسخ.'; });
     } }, 'انسخ المتابعة'),
-    h('button', { class: 'btn btn-sm', type: 'button', onclick: () => { addClient(unit, r[4] || ''); close(); } }, 'سجّله كعميل'),
+    h('button', { class: 'btn btn-sm', type: 'button', onclick: () => { close(); openClientForm({ name: '', group: r[1], building: r[2], apt: r[3] }); } }, 'أضف عميل للوحدة'),
     h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: () => {
-      const next = Object.assign({}, logsOf(S.sys.id)); delete next[r[0]];
-      S.logs[S.sys.id] = next; saveState(); status.textContent = 'اتمسح السجل.'; refreshTable();
+      const next = Object.assign({}, logsOf(S.sys.name)); delete next[r[0]];
+      S.logs[S.sys.name] = next; saveState(); status.textContent = 'اتمسح السجل.'; refreshTable();
     } }, 'امسح السجل'),
     h('button', { class: 'btn btn-sm', type: 'button', onclick: close }, 'اقفل'),
   ]));
@@ -917,78 +1024,272 @@ function openRow(r) {
 }
 
 // ---------- clients ----------
-const C = {};
-function clientsSection() {
-  const sec = h('section', { class: 'group' });
-  sec.appendChild(h('h2', { text: 'العملاء: ' + fmt(S.clients.length) }));
-  sec.appendChild(h('p', { class: 'cap', text: 'سجّل هنا كل عميل اتكلمت معاه وورّيته وحدة، وحدد طلبه بيع ولا إيجار. القائمة بتتحفظ جوه التطبيق وتفضل موجودة.' }));
-  C.name = h('input', { type: 'text', placeholder: 'اسم العميل' });
-  C.unit = h('input', { type: 'text', placeholder: 'الوحدة: مجموعة / عمارة / شقة' });
-  C.type = 'بيع';
-  const typeRow = h('div', { class: 'picks' });
-  ['بيع', 'إيجار'].forEach((t) => {
-    const b = h('button', { class: 'btn btn-sm', type: 'button', 'aria-pressed': t === C.type ? 'true' : 'false', onclick: () => {
-      C.type = t;
-      Array.from(typeRow.children).forEach((x) => x.setAttribute('aria-pressed', x.textContent === t ? 'true' : 'false'));
-    } }, t);
-    typeRow.appendChild(b);
-  });
-  C.status = h('p', { class: 'status' });
-  const addBtn = h('button', { class: 'btn btn-primary', type: 'button', onclick: () => {
-    const name = C.name.value.trim(), unit = C.unit.value.trim();
-    if (!name || !unit) { C.status.textContent = 'اكتب اسم العميل والوحدة الأول.'; return; }
-    S.clients.unshift({ id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name, unit: unit, type: C.type, at: new Date().toISOString().slice(0, 10) });
-    saveState();
-    C.name.value = ''; C.unit.value = '';
-    C.status.textContent = 'اتحفظ.';
-    render();
-  } }, 'أضف العميل');
-  sec.appendChild(h('div', { class: 'field' }, [h('span', {}, 'العميل'), C.name]));
-  sec.appendChild(h('div', { class: 'field' }, [h('span', {}, 'الوحدة'), C.unit]));
-  sec.appendChild(h('div', { class: 'field' }, [h('span', {}, 'الطلب'), typeRow]));
-  sec.appendChild(h('div', { class: 'tools' }, [addBtn]));
-  sec.appendChild(C.status);
-  if (S.clients.length) {
-    const search = h('input', { type: 'text', placeholder: 'دوّر في العملاء' });
-    const list = h('div');
-    const draw = () => {
-      const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const shown = terms.length ? S.clients.filter((c) => terms.every((t) => (c.name + ' ' + c.unit + ' ' + c.type).toLowerCase().includes(t))) : S.clients;
-      list.textContent = '';
-      const t = h('table', { class: 't', 'aria-label': 'قائمة العملاء' });
-      t.appendChild(h('thead', {}, [h('tr', {}, ['العميل', 'الوحدة', 'الطلب', 'التاريخ', ''].map((x) => h('th', { text: x })))]));
-      const tb = h('tbody');
-      shown.forEach((c) => {
-        tb.appendChild(h('tr', {}, [
-          h('td', { class: 'owner' }, c.name),
-          h('td', {}, h('bdi', { text: c.unit })),
-          h('td', {}, h('span', { class: 'tag' + (c.type === 'إيجار' ? ' tag-rent' : '') }, c.type)),
-          h('td', { class: 'sec' }, h('bdi', { text: c.at })),
-          h('td', {}, h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: () => {
-            S.clients = S.clients.filter((x) => x.id !== c.id); saveState(); render();
-          } }, 'امسح')),
-        ]));
-      });
-      t.appendChild(tb);
-      list.appendChild(h('div', { class: 'scroll' }, t));
-      if (!shown.length) list.appendChild(h('p', { class: 'cap', text: 'مفيش عميل مطابق.' }));
+// Colour source: change these three lines to recolour every client row and chip.
+const CLIENT_STATUS = [
+  { key: 'لم يتم الاتصال', color: '#b3261e', bg: '#fdecea' },
+  { key: 'متابعة', color: '#b4552d', bg: '#fdf1ea' },
+  { key: 'تم', color: '#356f60', bg: '#eef5f2' },
+];
+const CLIENT_TYPES = ['بيع', 'إيجار'];
+const ICONS = {
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-3.6 3.4-5.6 7.5-5.6s7.5 2 7.5 5.6"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.4 3h3l1.4 4-2 1.4a12.5 12.5 0 0 0 6.8 6.8l1.4-2 4 1.4v3a2.4 2.4 0 0 1-2.6 2.4C10 20 4 14 4 5.6A2.4 2.4 0 0 1 6.4 3z"/></svg>',
+  group: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>',
+  building: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V6.5L12 3v18M12 21h8V10l-8-4"/><path d="M7 9.5h2M7 13h2M7 16.5h2M15 12.5h2M15 16h2"/></svg>',
+  apt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="15.5" cy="12" r="1.1"/></svg>',
+  price: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12.6 12.6 20 4 11.4V4h7.4L20 12.6z"/><circle cx="8.2" cy="8.2" r="1.3"/></svg>',
+  note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9.5h6M9 13h6M9 16.5h4"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>',
+};
+function statusOf(c) {
+  for (const st of CLIENT_STATUS) if (st.key === c.status) return st;
+  return CLIENT_STATUS[0];
+}
+function migrateClients() {
+  S.clients = (S.clients || []).map((c) => {
+    if (c.group !== undefined) return c;
+    const parts = String(c.unit || '').split('/').map((x) => x.trim());
+    return {
+      id: c.id, name: c.name || '', phone: c.phone || '', group: parts[0] || '', building: parts[1] || '',
+      apt: parts[2] || '', price: c.price || '', details: c.details || '', type: c.type || 'بيع',
+      status: c.status || CLIENT_STATUS[0].key, at: c.at || '', lastOutcome: '',
     };
-    search.addEventListener('input', draw);
-    sec.appendChild(h('div', { class: 'field' }, [h('span', {}, 'دوّر في العملاء'), search]));
-    sec.appendChild(list);
-    draw();
-  } else {
-    sec.appendChild(h('div', { class: 'callout' }, [h('b', { text: 'لسه مفيش عملاء' }), h('span', {}, 'أول ما تسجل عميل، هيظهر هنا بالوحدة وطلبها، وتقدر ترجع له في أي وقت.')]));
-  }
+  });
+}
+const unitKey = (g, b, a) => vkey(g || '') + '|' + vkey(b || '') + '|' + vkey(a || '');
+function clientsForUnit(g, b, a) {
+  const k = unitKey(g, b, a);
+  if (k === '||') return [];
+  return S.clients.filter((c) => unitKey(c.group, c.building, c.apt) === k);
+}
+function saveClient(id, patch) {
+  S.clients = S.clients.map((c) => (c.id === id ? Object.assign({}, c, patch) : c));
+  saveState();
+}
+function deleteClient(id) {
+  S.clients = S.clients.filter((c) => c.id !== id);
+  saveState();
+  S.ui.view = null;
+  render();
+}
+
+function addClientSection() {
+  const sec = h('section', { class: 'group' }, [h('h2', { text: 'أضف عميل' })]);
+  sec.appendChild(h('p', { class: 'cap', text: 'عميل اتكلمت معاه وورّيته وحدة: سجّل رقمه والوحدة والسعر، وهيظهر في قايمة العملاء.' }));
+  const btn = h('button', { class: 'bigbtn', type: 'button', onclick: () => openClientForm(null) });
+  btn.appendChild(h('span', { html: ICONS.plus, style: 'display:inline-flex;width:20px;height:20px' }));
+  btn.appendChild(h('span', { text: 'أضف عميل جديد' }));
+  sec.appendChild(btn);
   return sec;
 }
-function addClient(unit, name) {
-  render();
-  if (C.unit) { C.unit.value = unit; }
-  if (C.name && name && !C.name.value) C.name.value = name;
-  const sec = C.unit ? C.unit.closest('section') : null;
-  if (sec) sec.scrollIntoView({ block: 'start' });
-  if (C.name) C.name.focus();
+
+function openClientForm(prefill) {
+  const p = prefill || {};
+  const dlg = h('dialog', { class: 'sheet' });
+  const head = h('div', { class: 'sheet-head' }, [h('h3', { text: 'أضف عميل' })]);
+  dlg.appendChild(head);
+  const body = h('div', { class: 'sheet-body' });
+  const form = h('div', { class: 'form' });
+  const field = (icon, label, input, wide) => {
+    const wrap = h('label', { class: 'fld' + (wide ? ' wide' : '') });
+    const lb = h('span', { class: 'lb' });
+    lb.appendChild(h('span', { html: ICONS[icon], style: 'display:inline-flex' }));
+    lb.appendChild(h('span', { text: label }));
+    wrap.appendChild(lb);
+    wrap.appendChild(input);
+    return wrap;
+  };
+  const name = h('input', { type: 'text', placeholder: 'اسم العميل' });
+  const phone = h('input', { type: 'tel', placeholder: '01xxxxxxxxx', dir: 'ltr' });
+  const group = h('input', { type: 'text', placeholder: 'مثال: 000' });
+  const building = h('input', { type: 'text', placeholder: 'مثال: 01' });
+  const apt = h('input', { type: 'text', placeholder: 'مثال: 12' });
+  const price = h('input', { type: 'text', placeholder: 'مثال: 3,500,000' });
+  const details = h('textarea', { placeholder: 'أي تفاصيل: الدور، المساحة، ملاحظات العميل...' });
+  if (p.name) name.value = p.name;
+  if (p.phone) phone.value = p.phone;
+  if (p.group) group.value = p.group;
+  if (p.building) building.value = p.building;
+  if (p.apt) apt.value = p.apt;
+  if (p.price) price.value = p.price;
+  if (p.details) details.value = p.details;
+  let type = p.type || 'بيع';
+  if (S.sys) {
+    const dl = (id, values) => {
+      const list = h('datalist', { id: id });
+      values.slice(0, 400).forEach((v) => list.appendChild(h('option', { value: v })));
+      return list;
+    };
+    group.setAttribute('list', 'dl-g'); building.setAttribute('list', 'dl-b'); apt.setAttribute('list', 'dl-a');
+    body.appendChild(dl('dl-g', uniq(S.rows.map((r) => r[1]))));
+    body.appendChild(dl('dl-b', uniq(S.rows.map((r) => r[2]))));
+    body.appendChild(dl('dl-a', uniq(S.rows.map((r) => r[3]))));
+  }
+  form.appendChild(field('user', 'اسم العميل', name));
+  form.appendChild(field('phone', 'رقم العميل', phone));
+  form.appendChild(field('group', 'المجموعة', group));
+  form.appendChild(field('building', 'العمارة', building));
+  form.appendChild(field('apt', 'الشقة', apt));
+  form.appendChild(field('price', 'السعر', price));
+  form.appendChild(field('note', 'تفاصيل', details, true));
+  body.appendChild(form);
+  const typeRow = h('div', { class: 'picks', style: 'margin-block:12px' });
+  const paint = () => Array.from(typeRow.children).forEach((b) => b.setAttribute('aria-pressed', b.textContent === type ? 'true' : 'false'));
+  CLIENT_TYPES.forEach((t) => typeRow.appendChild(h('button', { class: 'btn btn-sm', type: 'button', onclick: () => { type = t; paint(); } }, t)));
+  paint();
+  body.appendChild(h('div', { class: 'fld' }, [h('span', { class: 'lb' }, 'الطلب'), typeRow]));
+  const status = h('p', { class: 'status' });
+  const save = () => {
+    if (!name.value.trim() && !phone.value.trim()) { status.textContent = 'اكتب اسم العميل أو رقمه الأول.'; return; }
+    const client = {
+      id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      name: name.value.trim(), phone: phone.value.trim(), group: group.value.trim(), building: building.value.trim(),
+      apt: apt.value.trim(), price: price.value.trim(), details: details.value.trim(), type: type,
+      status: CLIENT_STATUS[0].key, at: new Date().toISOString().slice(0, 10), lastOutcome: '',
+    };
+    S.clients.unshift(client);
+    saveState();
+    dlg.close();
+    S.ui.view = { kind: 'client', id: client.id };
+    render();
+  };
+  const actions = h('div', { class: 'tools' }, [
+    h('button', { class: 'btn btn-primary', type: 'button', onclick: save }, 'احفظ العميل'),
+    h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => dlg.close() }, 'إلغاء'),
+  ]);
+  body.appendChild(actions);
+  body.appendChild(status);
+  dlg.appendChild(body);
+  document.body.appendChild(dlg);
+  dlg.addEventListener('close', () => dlg.remove());
+  dlg.showModal();
+}
+
+function clientsSection() {
+  const sec = h('section', { class: 'group' }, [h('h2', { text: 'العملاء: ' + fmt(S.clients.length) })]);
+  if (!S.clients.length) {
+    sec.appendChild(h('div', { class: 'callout' }, [h('b', { text: 'لسه مفيش عملاء' }), h('span', {}, 'دوس «أضف عميل جديد» فوق، وبعد ما تسجله هيظهر هنا بلونه وحالته.')]));
+    return sec;
+  }
+  const search = h('input', { type: 'text', placeholder: 'دوّر باسم أو رقم أو وحدة' });
+  const list = h('div', { class: 'clist' });
+  const draw = () => {
+    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const shown = terms.length
+      ? S.clients.filter((c) => terms.every((t) => (c.name + ' ' + c.phone + ' ' + c.group + ' ' + c.building + ' ' + c.apt + ' ' + c.price).toLowerCase().includes(t)))
+      : S.clients;
+    list.textContent = '';
+    shown.forEach((c) => {
+      const st = statusOf(c);
+      const row = h('button', { class: 'cl', type: 'button', style: 'border-inline-start-color:' + st.color, onclick: () => { S.ui.view = { kind: 'client', id: c.id }; render(); } });
+      const top = h('div', { class: 'clrow' });
+      top.appendChild(h('span', { class: 'cn', text: c.name || c.phone || 'بدون اسم' }));
+      top.appendChild(h('span', { class: 'cp', text: c.price || '' }));
+      row.appendChild(top);
+      const unit = [c.group, c.building, c.apt].filter(Boolean).join(' / ');
+      const sub = h('div', { class: 'clrow' });
+      sub.appendChild(h('span', { class: 'cu', text: [unit, c.type].filter(Boolean).join(' · ') }));
+      const badge = h('span', { class: 'st', style: 'margin-inline-start:auto;color:' + st.color + ';background:' + st.bg });
+      badge.appendChild(h('span', { class: 'dot', style: 'background:' + st.color }));
+      badge.appendChild(h('span', { text: st.key }));
+      sub.appendChild(badge);
+      row.appendChild(sub);
+      list.appendChild(row);
+    });
+    if (!shown.length) list.appendChild(h('p', { class: 'cap', text: 'مفيش عميل مطابق.' }));
+  };
+  search.addEventListener('input', draw);
+  sec.appendChild(h('div', { class: 'field' }, [h('span', {}, 'دوّر في العملاء'), search]));
+  sec.appendChild(list);
+  draw();
+  return sec;
+}
+
+function clientPage(id) {
+  const c = S.clients.filter((x) => x.id === id)[0];
+  if (!c) { S.ui.view = null; return h('div'); }
+  const page = h('div', { class: 'pg' });
+  page.appendChild(h('button', { class: 'back', type: 'button', onclick: () => { S.ui.view = null; render(); } }, '→ رجوع للقايمة'));
+  const card = h('div', { class: 'pcard' });
+  card.appendChild(h('h3', { text: c.name || 'بدون اسم' }));
+  const stRow = h('div', { class: 'picks', style: 'margin-block:8px' });
+  CLIENT_STATUS.forEach((st) => {
+    const on = statusOf(c).key === st.key;
+    stRow.appendChild(h('button', { class: 'btn btn-sm', type: 'button', 'aria-pressed': on ? 'true' : 'false', style: on ? 'border-color:' + st.color + ';background:' + st.bg + ';color:' + st.color : '', onclick: () => { saveClient(c.id, { status: st.key }); render(); } }, st.key));
+  });
+  card.appendChild(stRow);
+  const kv = h('div', { class: 'kv' });
+  const add = (k, v, cls) => { kv.appendChild(h('b', { text: k })); kv.appendChild(h('span', { class: cls || '' }, v)); };
+  if (c.phone) {
+    const tel = parsePhones(c.phone).numbers[0] || '';
+    add('رقم العميل', tel ? h('a', { class: 'phone', href: 'tel:' + tel, dir: 'ltr' }, c.phone) : h('span', {}, c.phone));
+  }
+  add('المجموعة', c.group || '—');
+  add('العمارة', c.building || '—');
+  add('الشقة', c.apt || '—');
+  add('السعر', c.price || '—', 'money');
+  add('الطلب', c.type || '—');
+  add('تاريخ التسجيل', c.at || '—');
+  card.appendChild(kv);
+  page.appendChild(card);
+
+  // unit data from the open file
+  let row = null;
+  if (S.sys && (c.group || c.apt)) {
+    row = S.rows.filter((r) => unitKey(r[1], r[2], r[3]) === unitKey(c.group, c.building, c.apt))[0] || null;
+  }
+  if (row) {
+    const u = h('div', { class: 'pcard' });
+    u.appendChild(h('h3', { text: 'بيانات الوحدة من الملف' }));
+    const k2 = h('div', { class: 'kv' });
+    k2.appendChild(h('b', { text: 'المالك' }));
+    k2.appendChild(h('span', { text: row[4] || '—' }));
+    k2.appendChild(h('b', { text: 'الأرقام' }));
+    const nums = h('span', { class: 'phones' });
+    const p1 = parsePhones(row[5]), p2 = parsePhones(row[6]);
+    const all = p1.numbers.concat(p2.numbers.filter((n) => p1.numbers.indexOf(n) < 0));
+    if (all.length) all.forEach((tel) => nums.appendChild(h('a', { class: 'phone', href: 'tel:' + tel, dir: 'ltr' }, tel)));
+    else nums.appendChild(h('span', { class: 'muted', text: (row[5] || row[6] || 'بدون رقم') }));
+    k2.appendChild(nums);
+    if (row[8]) { k2.appendChild(h('b', { text: 'القطاع' })); k2.appendChild(h('span', { text: row[8] })); }
+    if (row[9]) { k2.appendChild(h('b', { text: 'ملاحظات الملف' })); k2.appendChild(h('span', { text: row[9] })); }
+    u.appendChild(k2);
+    const logSel = h('select');
+    logSel.appendChild(h('option', { value: '' }, 'لسه متسجلش'));
+    ['بيع', 'إيجار', 'مش مهتم', 'مردش'].forEach((v) => { const o = h('option', { value: v }, v); if ((logsOf(S.sys.name)[row[0]] || {}).outcome === v) o.selected = true; logSel.appendChild(o); });
+    logSel.addEventListener('change', () => {
+      const next = Object.assign({}, logsOf(S.sys.name));
+      next[row[0]] = { outcome: logSel.value, note: ((next[row[0]] || {}).note) || '' };
+      S.logs[S.sys.name] = next;
+      saveClient(c.id, { lastOutcome: logSel.value });
+      saveState();
+      note.textContent = 'اتحفظت نتيجة المكالمة.';
+    });
+    const note = h('p', { class: 'status' });
+    u.appendChild(h('label', { class: 'fld' }, [h('span', { class: 'lb' }, 'نتيجة المكالمة'), logSel]));
+    u.appendChild(note);
+    page.appendChild(u);
+  }
+
+  const dc = h('div', { class: 'pcard' });
+  dc.appendChild(h('h3', { text: 'تفاصيل ومتابعة' }));
+  const ta = h('textarea', { style: 'min-height:110px' });
+  ta.value = c.details || '';
+  const saved = h('p', { class: 'status' });
+  let t = null;
+  ta.addEventListener('input', () => {
+    clearTimeout(t);
+    t = setTimeout(() => { saveClient(c.id, { details: ta.value }); saved.textContent = 'اتحفظ في بيانات العميل.'; }, 500);
+  });
+  dc.appendChild(ta);
+  dc.appendChild(saved);
+  page.appendChild(dc);
+
+  page.appendChild(h('div', { class: 'tools' }, [
+    h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: () => { if (confirm('تمسح العميل ده؟')) deleteClient(c.id); } }, 'امسح العميل'),
+    h('button', { class: 'btn btn-sm', type: 'button', onclick: () => openClientForm({ name: c.name, phone: c.phone, group: c.group, building: c.building, apt: c.apt, price: c.price, details: c.details, type: c.type }) }, 'أضف عميل مشابه'),
+  ]));
+  return page;
 }
 
 // ---------- install ----------
@@ -1031,6 +1332,15 @@ async function init() {
       S.clients = Array.isArray(st.v.clients) ? st.v.clients : [];
     }
     S.library = (await idbAll('library')).sort((a, b) => b.addedAt - a.addedAt);
+    // older builds keyed this state by file id; move it to the file name
+    let moved = false;
+    S.library.forEach((f) => {
+      ['logs', 'filters', 'positions'].forEach((k) => {
+        if (S[k][f.id] && !S[k][f.name]) { S[k][f.name] = S[k][f.id]; delete S[k][f.id]; moved = true; }
+      });
+    });
+    if (moved) saveState();
+    migrateClients();
     render();
     const active = st && st.v && st.v.active;
     if (active && S.library.some((f) => f.id === active)) await openSystem(active);
